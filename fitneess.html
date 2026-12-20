@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#7c5cff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fitness">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Fitness Tracker</title>
+
+<!-- ИКОНКА: календарь с карандашом (SVG в data-URI) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237c5cff'/%3E%3Cg transform='translate(50 50) scale(1.35) translate(-50 -50)' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M42 22 h16 a12 12 0 0 1 12 12 v10 H30 V34 a12 12 0 0 1 12-12 z'/%3E%3Cpath d='M30 44 H70'/%3E%3Cline x1='42' y1='18' x2='42' y2='24'/%3E%3Cline x1='58' y1='18' x2='58' y2='24'/%3E%3Cline x1='38' y1='56' x2='58' y2='56'/%3E%3Cline x1='38' y1='64' x2='50' y2='64'/%3E%3Cline x1='38' y1='72' x2='46' y2='72'/%3E%3Cpath d='M60 70 l14-14 a4 4 0 0 1 6 6 l-14 14 -8 2 z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%237c5cff'/%3E%3Cg transform='translate(90 90) scale(2.4) translate(-50 -50)' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M42 22 h16 a12 12 0 0 1 12 12 v10 H30 V34 a12 12 0 0 1 12-12 z'/%3E%3Cpath d='M30 44 H70'/%3E%3Cline x1='42' y1='18' x2='42' y2='24'/%3E%3Cline x1='58' y1='18' x2='58' y2='24'/%3E%3Cline x1='38' y1='56' x2='58' y2='56'/%3E%3Cline x1='38' y1='64' x2='50' y2='64'/%3E%3Cline x1='38' y1='72' x2='46' y2='72'/%3E%3Cpath d='M60 70 l14-14 a4 4 0 0 1 6 6 l-14 14 -8 2 z'/%3E%3C/g%3E%3C/svg%3E">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+:root {
+  --bg:#1e1e2e; --panel:#2a2a3d; --panel-light:#35354d; --accent:#7c5cff;
+  --accent-hover:#9d7fff; --success:#3ddc97; --warning:#ffb86b; --danger:#ff6b6b;
+  --text:#e8e8f0; --text-dim:#a0a0b8; --border:#40405a; --gold:#ffd93d;
+}
+html, body {
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overscroll-behavior: none; height: 100%; overflow: hidden;
+}
+#app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; max-width: 600px; margin: 0 auto; }
+.header {
+  padding: 12px 16px 8px; display: flex; justify-content: space-between; align-items: center;
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+.header h1 { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.header h1 svg { width: 24px; height: 24px; }
+.streak { background: var(--panel); color: var(--warning); padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; }
+.streak.big { color: var(--success); }
+.content { flex: 1; overflow-y: auto; padding: 0 12px 80px; -webkit-overflow-scrolling: touch; }
+.nav {
+  position: fixed; bottom: 0; left: 0; right: 0; background: var(--panel);
+  display: flex; padding: 4px 0 max(4px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border); z-index: 100; max-width: 600px; margin: 0 auto;
+}
+.nav button {
+  flex: 1; background: none; border: none; color: var(--text-dim); font-size: 10px;
+  padding: 6px 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.nav button .icon { font-size: 20px; }
+.nav button.active { color: var(--accent); }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 8px 0 12px; }
+.day {
+  background: var(--panel); border: none; color: var(--text-dim); padding: 8px 2px;
+  border-radius: 10px; font-size: 10px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.day .dnum { font-size: 9px; opacity: 0.7; }
+.day.active { background: var(--accent); color: white; font-weight: 700; }
+.day.today { box-shadow: 0 0 0 2px var(--success) inset; }
+.card { background: var(--panel); border-radius: 16px; padding: 16px; margin-bottom: 10px; }
+.card h2 { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+.ex-row {
+  background: var(--panel-light); border-radius: 12px; padding: 10px; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.ex-row.done .ex-name { color: var(--success); text-decoration: line-through; }
+.checkbox {
+  width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--border);
+  background: var(--panel); cursor: pointer; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: transparent;
+}
+.checkbox.checked { background: var(--success); border-color: var(--success); color: #0a0a12; }
+.ex-info { flex: 1; min-width: 0; }
+.ex-name { font-weight: 700; font-size: 13px; margin-bottom: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ex-meta { color: var(--text-dim); font-size: 11px; }
+.ex-btn {
+  background: var(--accent); color: white; border: none; padding: 8px 10px;
+  border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+}
+.ex-btn.timer { background: var(--panel); color: var(--warning); }
+.btn {
+  background: var(--accent); color: white; border: none; padding: 12px 20px;
+  border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 8px;
+}
+.btn.success { background: var(--success); color: #0a0a12; }
+.btn.danger { background: var(--danger); }
+.btn.ghost { background: var(--panel-light); color: var(--text); }
+.btn.small { padding: 8px 12px; font-size: 12px; width: auto; margin-top: 0; }
+.btn:active { transform: scale(0.98); }
+.btn-row { display: flex; gap: 8px; margin-top: 8px; }
+.btn-row .btn { margin-top: 0; }
+input, select, textarea {
+  background: var(--panel-light); color: var(--text); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 12px; font-size: 14px; width: 100%; margin-top: 4px; font-family: inherit;
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+label { display: block; font-size: 12px; color: var(--text-dim); margin-top: 12px; }
+.input-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+  display: flex; align-items: flex-end; z-index: 200;
+}
+.modal {
+  background: var(--panel); border-radius: 20px 20px 0 0; padding: 20px;
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+  width: 100%; max-width: 600px; margin: 0 auto; max-height: 88vh; overflow-y: auto; position: relative;
+}
+.modal h3 { font-size: 16px; margin-bottom: 12px; padding-right: 40px; }
+.modal .close {
+  position: absolute; top: 14px; right: 16px; background: var(--panel-light);
+  border: none; color: var(--text); width: 32px; height: 32px; border-radius: 50%;
+  cursor: pointer; font-size: 18px; line-height: 1;
+}
+.heatmap { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.heat-cell {
+  aspect-ratio: 1; border-radius: 6px; background: var(--panel-light);
+  display: flex; align-items: center; justify-content: center; font-size: 9px; color: var(--text-dim);
+}
+.heat-cell.done { background: var(--success); color: #0a0a12; font-weight: 700; }
+.heat-cell.today { box-shadow: 0 0 0 2px var(--accent) inset; }
+.kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.kpi-card { background: var(--panel); border-radius: 14px; padding: 14px; }
+.kpi-card .label { font-size: 11px; color: var(--text-dim); }
+.kpi-card .value { font-size: 22px; font-weight: 700; margin-top: 4px; }
+.kpi-card .value.accent { color: var(--accent); }
+.kpi-card .value.warning { color: var(--warning); }
+.kpi-card .value.success { color: var(--success); }
+.kpi-card .value.gold { color: var(--gold); }
+.bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+.bar-row .name { width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-row .bar-bg { flex: 1; background: var(--panel-light); height: 18px; border-radius: 9px; overflow: hidden; }
+.bar-row .bar-fill { background: var(--accent); height: 100%; border-radius: 9px; }
+.bar-row .cnt { width: 30px; text-align: right; color: var(--text-dim); }
+.ach {
+  background: var(--panel-light); border-radius: 12px; padding: 12px; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 12px; border: 1px solid var(--border);
+}
+.ach.unlocked { border-color: var(--gold); background: var(--panel); }
+.ach .icon { font-size: 28px; }
+.ach .info { flex: 1; }
+.ach .title { font-weight: 700; font-size: 13px; }
+.ach.unlocked .title { color: var(--gold); }
+.ach .desc { font-size: 11px; color: var(--text-dim); }
+.ach .status { font-size: 11px; font-weight: 700; color: var(--text-dim); }
+.ach.unlocked .status { color: var(--success); }
+.timer-bar {
+  position: fixed; top: 0; left: 0; right: 0; background: var(--warning); color: #0a0a12;
+  padding: 10px; padding-top: max(10px, env(safe-area-inset-top));
+  text-align: center; font-weight: 700; font-size: 16px; z-index: 150; display: none;
+}
+.timer-bar.active { display: block; }
+.timer-bar button {
+  background: rgba(0,0,0,0.2); border: none; color: inherit;
+  padding: 4px 10px; border-radius: 6px; margin-left: 8px; cursor: pointer; font-weight: 700;
+}
+.toast {
+  position: fixed; bottom: 90px; left: 50%;
+  transform: translateX(-50%) translateY(100px); background: var(--panel-light); color: var(--text);
+  padding: 12px 20px; border-radius: 12px; font-size: 13px; font-weight: 600;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5); z-index: 300; transition: transform 0.3s;
+  border: 1px solid var(--border); white-space: pre-line; text-align: center; max-width: 90%;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.empty { text-align: center; padding: 40px 20px; color: var(--text-dim); }
+.empty .icon { font-size: 48px; margin-bottom: 12px; }
+.plan-item {
+  background: var(--panel-light); border-radius: 12px; padding: 12px; margin-bottom: 8px;
+  display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+}
+.plan-item .info { flex: 1; }
+.plan-item .name { font-weight: 700; font-size: 14px; }
+.plan-item .day { font-size: 11px; color: var(--text-dim); }
+.plan-item .arrow { color: var(--text-dim); font-size: 18px; }
+.chip {
+  display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px;
+  background: var(--panel-light); color: var(--text-dim); margin: 2px; cursor: pointer;
+}
+.chip.active { background: var(--accent); color: white; font-weight: 700; }
+.instr-box {
+  background: var(--panel-light); border-radius: 12px; padding: 14px; margin-top: 10px;
+  white-space: pre-line; font-size: 13px; line-height: 1.6;
+}
+.weight-chart { width: 100%; height: 140px; background: var(--panel); border-radius: 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="timer-bar" id="timerBar">
+  <span id="timerText">⏱ 60</span>
+  <button onclick="App.pauseTimer()">⏸</button>
+  <button onclick="App.resetTimer()">✕</button>
+</div>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== ИКОНКА В ШАПКЕ =====================
+const HEADER_ICON = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="#7c5cff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 22 h16 a12 12 0 0 1 12 12 v10 H30 V34 a12 12 0 0 1 12-12 z"/>
+    <path d="M30 44 H70"/>
+    <line x1="42" y1="18" x2="42" y2="24"/>
+    <line x1="58" y1="18" x2="58" y2="24"/>
+    <line x1="38" y1="56" x2="58" y2="56"/>
+    <line x1="38" y1="64" x2="50" y2="64"/>
+    <line x1="38" y1="72" x2="46" y2="72"/>
+    <path d="M60 70 l14-14 a4 4 0 0 1 6 6 l-14 14 -8 2 z"/>
+  </g>
+</svg>`;
+
+// ===================== ХРАНИЛИЩЕ =====================
+const DB = {
+  KEY: 'fitness_tracker_v1',
+  load() { try { return JSON.parse(localStorage.getItem(this.KEY)) || this.empty(); } catch { return this.empty(); } },
+  save(data) { localStorage.setItem(this.KEY, JSON.stringify(data)); },
+  empty() {
+    return { exercises:[], plans:[], log:{}, weights:[], achievements:[], goal:4, nextId:100 };
+  }
+};
+
+const SEED = [
+  { name:"Приседания", group:"Ноги", desc:"Базовое упражнение для ног и ягодиц",
+    instr:"1. Ноги на ширине плеч\n2. Таз назад, спина прямая\n3. Опуститесь до параллели бёдер с полом\n4. На выдохе вернитесь в исходное положение" },
+  { name:"Отжимания", group:"Грудь", desc:"Грудь, трицепс, плечи",
+    instr:"1. Упор лёжа, тело — прямая линия\n2. Локти под углом 45° к корпусу\n3. Опуститесь до 90° в локтях\n4. На выдохе выжмите себя вверх" },
+  { name:"Планка", group:"Кор", desc:"Статическое на кор",
+    instr:"1. Упор на предплечья и носки\n2. Тело — прямая линия\n3. Втяните живот, напрягите пресс\n4. Дышите ровно, не задерживайте дыхание" },
+  { name:"Выпады", group:"Ноги", desc:"Ноги и равновесие",
+    instr:"1. Шагните вперёд одной ногой\n2. Опуститесь, оба колена до 90°\n3. Переднее колено — над стопой\n4. Оттолкнитесь передней ногой и вернитесь" },
+  { name:"Подтягивания", group:"Спина", desc:"Широчайшие мышцы",
+    instr:"1. Повисните на перекладине хватом чуть шире плеч\n2. На выдохе тянитесь грудью вверх\n3. Сводите лопатки вместе\n4. На вдохе медленно опуститесь" },
+  { name:"Скручивания", group:"Пресс", desc:"Прямые мышцы живота",
+    instr:"1. Лягте на спину, колени согнуты, стопы на полу\n2. Руки за голову или на груди\n3. На выдохе отрывайте лопатки от пола\n4. Поясница остаётся прижатой, не тяните себя за голову" },
+  { name:"Берпи", group:"Всё тело", desc:"Жиросжигание и выносливость",
+    instr:"1. Из положения стоя присядьте, руки на пол\n2. Прыжком перейдите в упор лёжа\n3. Прыжком вернитесь к рукам\n4. Выпрыгните вверх с поднятыми руками" },
+  { name:"Бег на месте", group:"Кардио", desc:"Разогрев и кардио",
+    instr:"1. Встаньте прямо\n2. Бегите на месте в среднем темпе\n3. Руки работают как при обычном беге\n4. Приземляйтесь на носки, мягко" },
+  { name:"Гиперэкстензия", group:"Спина", desc:"Поясница и разгибатели",
+    instr:"1. Лягте на скамью для гиперэкстензии\n2. Стопы зафиксированы, руки на груди\n3. На выдохе поднимите корпус до прямой линии\n4. Не переразгибайтесь, плавно вниз" },
+  { name:"Жим гантелей лёжа", group:"Грудь", desc:"Грудные мышцы с гантелями",
+    instr:"1. Лягте на скамью, гантели у груди\n2. На выдохе выжмите гантели вверх\n3. На вдохе медленно опустите\n4. Локти не разводите слишком широко" },
+  { name:"Становая тяга", group:"Спина", desc:"Мощное базовое упражнение",
+    instr:"1. Ноги на ширине таза, штанга у голеней\n2. Наклонитесь, спина прямая\n3. На выдохе встаньте, разгибая ноги и таз\n4. Не отклоняйтесь назад в верхней точке" },
+  { name:"Жим штанги стоя", group:"Плечи", desc:"Дельтовидные мышцы",
+    instr:"1. Штанга на груди, хват чуть шире плеч\n2. На выдохе выжмите штангу вверх\n3. Голова слегка отведена назад\n4. На вдохе верните штангу к груди" },
+  { name:"Тяга гантели в наклоне", group:"Спина", desc:"Широчайшие и ромбовидные",
+    instr:"1. Наклонитесь вперёд, спина прямая\n2. Одна рука в упоре, другая с гантелей\n3. На выдохе тяните гантель к поясу\n4. Сводите лопатки, на вдохе опустите" },
+  { name:"Боковая планка", group:"Кор", desc:"Косые мышцы живота",
+    instr:"1. Лягте на бок, упор на предплечье\n2. Тело — прямая линия\n3. Таз не провисает\n4. Держите положение заданное время" },
+  { name:"Подъём на бицепс", group:"Руки", desc:"Бицепс",
+    instr:"1. Встаньте прямо, гантели в руках\n2. На выдохе сгибайте руки к плечам\n3. Локти зафиксированы у корпуса\n4. На вдохе медленно опустите" },
+  { name:"Французский жим", group:"Руки", desc:"Трицепс",
+    instr:"1. Лягте на скамью, гантели над головой\n2. Сгибайте локти, опуская гантели за голову\n3. На выдохе разогните руки\n4. Локти зафиксированы" },
+];
+
+const ACHIEVEMENTS = [
+  { code:'first_workout', icon:'🎯', title:'Первая тренировка', desc:'Выполните первую тренировку' },
+  { code:'streak_3', icon:'🔥', title:'Серия 3 дня', desc:'3 дня подряд' },
+  { code:'streak_7', icon:'🔥🔥', title:'Серия 7 дней', desc:'Неделя без пропусков' },
+  { code:'streak_30', icon:'🔥🔥🔥', title:'Серия 30 дней', desc:'Месяц дисциплины' },
+  { code:'total_10', icon:'🏋️', title:'10 тренировок', desc:'Выполните 10 тренировок' },
+  { code:'total_50', icon:'🏆', title:'50 тренировок', desc:'Выполните 50 тренировок' },
+  { code:'total_100', icon:'👑', title:'100 тренировок', desc:'Выполните 100 тренировок' },
+];
+
+const DAYS_SHORT = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const DAYS_FULL = ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function dateOffset(days) {
+  const d = new Date(); d.setDate(d.getDate() + days);
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function todayIdx() { const d = new Date().getDay(); return d === 0 ? 6 : d - 1; }
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+function vibrate(ms = 40) { if (navigator.vibrate) navigator.vibrate(ms); }
+function fmtDate(s) { const [y,m,d] = s.split('-'); return `${d}.${m}`; }
+
+// ===================== ПРИЛОЖЕНИЕ =====================
+const App = {
+  state: {
+    tab: 'workout',
+    dayIdx: todayIdx(),
+    currentPlanId: null,
+    exFilter: 'Все',
+    exSearch: '',
+    modal: null,
+    timer: { active: false, remaining: 0, interval: null },
+  },
+  data: null,
+
+  init() {
+    this.data = DB.load();
+    if (this.data.exercises.length === 0) {
+      this.data.exercises = SEED.map((ex, i) => ({
+        id: i + 1, name: ex.name, group: ex.group,
+        description: ex.desc, instruction: ex.instr,
+      }));
+      this.data.nextId = Math.max(this.data.nextId, SEED.length + 1);
+      DB.save(this.data);
+    }
+    this.setupPWA();
+    this.render();
+  },
+
+  // Динамически создаём manifest и service worker (для установки как приложение)
+  setupPWA() {
+    try {
+      const manifest = {
+        name: "Fitness Tracker",
+        short_name: "Fitness",
+        start_url: location.pathname,
+        display: "standalone",
+        orientation: "portrait",
+        background_color: "#1e1e2e",
+        theme_color: "#7c5cff",
+        icons: [{
+          src: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#7c5cff"/><g transform="translate(256 256) scale(5) translate(-50 -50)" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M42 22 h16 a12 12 0 0 1 12 12 v10 H30 V34 a12 12 0 0 1 12-12 z"/><path d="M30 44 H70"/><line x1="42" y1="18" x2="42" y2="24"/><line x1="58" y1="18" x2="58" y2="24"/><line x1="38" y1="56" x2="58" y2="56"/><line x1="38" y1="64" x2="50" y2="64"/><line x1="38" y1="72" x2="46" y2="72"/><path d="M60 70 l14-14 a4 4 0 0 1 6 6 l-14 14 -8 2 z"/></g></svg>`),
+          sizes: "512x512",
+          type: "image/svg+xml",
+          purpose: "any maskable"
+        }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = url;
+      document.head.appendChild(link);
+    } catch (e) { console.warn('PWA setup:', e); }
+  },
+
+  save() { DB.save(this.data); },
+
+  render() {
+    const streak = this.getStreak();
+    const streakCls = streak >= 7 ? 'big' : '';
+    const app = document.getElementById('app');
+    app.innerHTML = `
+      <div class="header">
+        <h1>${HEADER_ICON} Fitness Tracker</h1>
+        <div class="streak ${streakCls}">🔥 ${streak} дн.</div>
+      </div>
+      <div class="content" id="content"></div>
+      <div class="nav">
+        ${this.navBtn('workout','📅','Тренировка')}
+        ${this.navBtn('plans','📋','Планы')}
+        ${this.navBtn('exercises','📚','Упражнения')}
+        ${this.navBtn('stats','📊','Статы')}
+        ${this.navBtn('achievements','🏆','Награды')}
+      </div>
+    `;
+    document.querySelectorAll('.nav button').forEach(b => {
+      b.onclick = () => { this.state.tab = b.dataset.tab; this.render(); };
+    });
+    const c = document.getElementById('content');
+    if (this.state.tab === 'workout') c.innerHTML = this.renderWorkout();
+    else if (this.state.tab === 'plans') c.innerHTML = this.renderPlans();
+    else if (this.state.tab === 'exercises') c.innerHTML = this.renderExercises();
+    else if (this.state.tab === 'stats') c.innerHTML = this.renderStats();
+    else if (this.state.tab === 'achievements') c.innerHTML = this.renderAchievements();
+    if (this.state.modal) this.renderModal();
+    this.updateTimerBar();
+  },
+
+  navBtn(tab, icon, label) {
+    return `<button data-tab="${tab}" class="${this.state.tab === tab ? 'active' : ''}">
+      <span class="icon">${icon}</span><span>${label}</span></button>`;
+  },
+
+  renderDays() {
+    const t = todayIdx();
+    return DAYS_SHORT.map((n, i) => {
+      const d = new Date(); d.setDate(d.getDate() + (i - t));
+      const cls = ['day'];
+      if (i === this.state.dayIdx) cls.push('active');
+      if (i === t) cls.push('today');
+      return `<button class="${cls.join(' ')}" onclick="App.setDay(${i})">
+        <span>${n}</span><span class="dnum">${d.getDate()}</span></button>`;
+    }).join('');
+  },
+  setDay(i) { this.state.dayIdx = i; this.state.currentPlanId = null; this.render(); },
+  daysHtml() { return `<div class="days">${this.renderDays()}</div>`; },
+
+  // ============== ТРЕНИРОВКА ==============
+  renderWorkout() {
+    const plans = this.data.plans.filter(p => p.day === this.state.dayIdx);
+    if (plans.length === 0) {
+      return `${this.daysHtml()}
+        <div class="empty"><div class="icon">📋</div>
+        <div>На этот день нет планов</div>
+        <button class="btn" onclick="App.switchTab('plans')" style="margin-top:16px">Создать план</button></div>`;
+    }
+    if (!this.state.currentPlanId || !plans.some(p => p.id === this.state.currentPlanId))
+      this.state.currentPlanId = plans[0].id;
+    const plan = plans.find(p => p.id === this.state.currentPlanId);
+    const t = todayStr();
+    const log = this.data.log[t] || { exercises: [], completed: false, note: '' };
+    const doneCount = plan.exercises.filter(pe => log.exercises.includes(pe.exId)).length;
+
+    let exRows = '';
+    if (plan.exercises.length === 0) {
+      exRows = '<div class="empty">Добавьте упражнения во вкладке «Планы»</div>';
+    } else {
+      exRows = plan.exercises.map(pe => {
+        const ex = this.data.exercises.find(e => e.id === pe.exId);
+        if (!ex) return '';
+        const done = log.exercises.includes(pe.exId);
+        return `<div class="ex-row ${done ? 'done' : ''}">
+          <button class="checkbox ${done ? 'checked' : ''}" onclick="App.toggleEx(${plan.id},${pe.exId})">✓</button>
+          <div class="ex-info">
+            <div class="ex-name">${ex.name}</div>
+            <div class="ex-meta">${ex.group} • ${pe.sets}×${pe.reps} • ⏱${pe.rest}с</div>
+          </div>
+          <button class="ex-btn timer" onclick="App.startTimer(${pe.rest})">⏱</button>
+          <button class="ex-btn" onclick="App.showInstr(${ex.id})">📖</button>
+        </div>`;
+      }).join('');
+    }
+
+    const planSelector = plans.length > 1 ? `
+      <div class="card"><label>План на день</label>
+        <select onchange="App.state.currentPlanId=+this.value; App.render()">
+          ${plans.map(p => `<option value="${p.id}" ${p.id===plan.id?'selected':''}>${p.name}</option>`).join('')}
+        </select></div>` : '';
+
+    return `${this.daysHtml()}
+      ${planSelector}
+      <div class="card">
+        <h2>${plan.name} • ${doneCount}/${plan.exercises.length}</h2>
+        ${exRows}
+        <div class="btn-row" style="margin-top:12px">
+          <button class="btn ${log.completed?'ghost':'success'}" onclick="App.toggleDay()">
+            ${log.completed ? '↩️ Снять отметку' : '✅ Завершить день'}
+          </button>
+        </div>
+        <label>📝 Заметка дня</label>
+        <textarea rows="2" placeholder="Как самочувствие?" oninput="App.setNote(this.value)">${log.note||''}</textarea>
+      </div>`;
+  },
+  switchTab(t) { this.state.tab = t; this.render(); },
+
+  toggleEx(planId, exId) {
+    const t = todayStr();
+    if (!this.data.log[t]) this.data.log[t] = { exercises: [], completed: false, note: '' };
+    const log = this.data.log[t];
+    const idx = log.exercises.indexOf(exId);
+    if (idx >= 0) log.exercises.splice(idx, 1); else log.exercises.push(exId);
+    this.save(); vibrate(30); this.render();
+  },
+  toggleDay() {
+    const t = todayStr();
+    if (!this.data.log[t]) this.data.log[t] = { exercises: [], completed: false, note: '' };
+    this.data.log[t].completed = !this.data.log[t].completed;
+    this.save(); vibrate(80);
+    this.checkAchievements();
+    this.render();
+  },
+  setNote(text) {
+    const t = todayStr();
+    if (!this.data.log[t]) this.data.log[t] = { exercises: [], completed: false, note: '' };
+    this.data.log[t].note = text;
+    this.save();
+  },
+
+  // ============== ПЛАНЫ ==============
+  renderPlans() {
+    const day = this.state.dayIdx;
+    const plans = this.data.plans.filter(p => p.day === day);
+    let items = '';
+    if (plans.length === 0) {
+      items = '<div class="empty">Нет планов на этот день</div>';
+    } else {
+      items = plans.map(p => `
+        <div class="plan-item" onclick="App.openPlanEditor(${p.id})">
+          <div class="info"><div class="name">${p.name}</div>
+            <div class="day">${p.exercises.length} упражнений</div></div>
+          <div class="arrow">›</div>
+        </div>`).join('');
+    }
+    return `${this.daysHtml()}
+      <div class="card">
+        <h2>📋 Планы на ${DAYS_FULL[day]}</h2>
+        ${items}
+        <button class="btn" onclick="App.newPlan()">➕ Новый план</button>
+      </div>`;
+  },
+  newPlan() {
+    const name = prompt(`Название плана для ${DAYS_FULL[this.state.dayIdx]}:`);
+    if (!name || !name.trim()) return;
+    const id = this.data.nextId++;
+    this.data.plans.push({ id, day: this.state.dayIdx, name: name.trim(), exercises: [] });
+    this.save(); this.render();
+  },
+  openPlanEditor(planId) { this.state.modal = { type:'planEditor', planId }; this.render(); },
+  deletePlan(planId) {
+    if (!confirm('Удалить план и все его упражнения?')) return;
+    this.data.plans = this.data.plans.filter(p => p.id !== planId);
+    this.state.modal = null; this.save(); this.render();
+  },
+  renamePlan(planId) {
+    const plan = this.data.plans.find(p => p.id === planId);
+    if (!plan) return;
+    const n = prompt('Новое название:', plan.name);
+    if (n && n.trim()) { plan.name = n.trim(); this.save(); this.render(); }
+  },
+
+  // ============== УПРАЖНЕНИЯ ==============
+  renderExercises() {
+    const groups = ['Все', ...new Set(this.data.exercises.map(e => e.group))];
+    const g = this.state.exFilter;
+    const s = this.state.exSearch.toLowerCase();
+    const list = this.data.exercises.filter(e => {
+      if (g !== 'Все' && e.group !== g) return false;
+      if (s && !e.name.toLowerCase().includes(s) && !(e.description||'').toLowerCase().includes(s)) return false;
+      return true;
+    });
+    const chips = groups.map(gr =>
+      `<span class="chip ${gr===g?'active':''}" onclick="App.state.exFilter='${gr}'; App.render()">${gr}</span>`
+    ).join('');
+    const items = list.map(e => `
+      <div class="plan-item" onclick="App.showInstr(${e.id})">
+        <div class="info"><div class="name">${e.name}</div>
+          <div class="day">${e.group}</div></div>
+        <div class="arrow">📖</div>
+      </div>`).join('') || '<div class="empty">Ничего не найдено</div>';
+    return `
+      <div class="card">
+        <input type="text" placeholder="🔍 Поиск..." value="${this.state.exSearch}"
+               oninput="App.state.exSearch=this.value; App.render()">
+        <div style="margin-top:10px">${chips}</div>
+      </div>
+      <div class="card">
+        <h2>📚 Список упражнений</h2>
+        ${items}
+        <button class="btn" onclick="App.newExercise()">➕ Своё упражнение</button>
+      </div>`;
+  },
+  newExercise() { this.state.modal = { type: 'newExercise' }; this.render(); },
+  showInstr(exId) {
+    const ex = this.data.exercises.find(e => e.id === exId);
+    if (!ex) return;
+    this.state.modal = { type: 'instruction', exId };
+    this.render();
+  },
+
+  // ============== СТАТИСТИКА ==============
+  renderStats() {
+    const total = Object.values(this.data.log).filter(l => l.completed).length;
+    const streak = this.getStreak();
+    const weekStart = dateOffset(-todayIdx());
+    let weekCount = 0;
+    Object.entries(this.data.log).forEach(([d, l]) => {
+      if (l.completed && d >= weekStart && d <= todayStr()) weekCount++;
+    });
+    const latestW = this.data.weights.length
+      ? this.data.weights[this.data.weights.length-1].weight.toFixed(1) + ' кг'
+      : '—';
+
+    let heat = '';
+    for (let i = 29; i >= 0; i--) {
+      const d = dateOffset(-i);
+      const done = this.data.log[d]?.completed;
+      const isToday = d === todayStr();
+      heat += `<div class="heat-cell ${done?'done':''} ${isToday?'today':''}">${parseInt(d.slice(8))}</div>`;
+    }
+
+    const groupCounts = {};
+    Object.values(this.data.log).forEach(log => {
+      (log.exercises || []).forEach(exId => {
+        const ex = this.data.exercises.find(e => e.id === exId);
+        if (ex) groupCounts[ex.group] = (groupCounts[ex.group] || 0) + 1;
+      });
+    });
+    const sortedGroups = Object.entries(groupCounts).sort((a,b) => b[1] - a[1]);
+    const maxG = sortedGroups[0]?.[1] || 1;
+    const groupBars = sortedGroups.map(([name, cnt]) => `
+      <div class="bar-row">
+        <div class="name">${name}</div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${cnt/maxG*100}%"></div></div>
+        <div class="cnt">${cnt}</div>
+      </div>`).join('') || '<div class="empty" style="padding:20px">Нет данных — начните тренироваться!</div>';
+
+    let weightChart = '';
+    if (this.data.weights.length > 0) {
+      const w = this.data.weights.slice(-30);
+      const vals = w.map(x => x.weight);
+      const min = Math.min(...vals), max = Math.max(...vals);
+      const span = max - min || 1;
+      const W = 500, H = 140, pad = 20;
+      const points = w.map((p, i) => {
+        const x = pad + (W - 2*pad) * (w.length === 1 ? 0.5 : i / (w.length - 1));
+        const y = pad + (H - 2*pad) * (max - p.weight) / span;
+        return `${x},${y}`;
+      }).join(' ');
+      weightChart = `<svg class="weight-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+        <polyline fill="none" stroke="#7c5cff" stroke-width="2" points="${points}"/>
+        ${w.map((p,i) => {
+          const x = pad + (W - 2*pad) * (w.length === 1 ? 0.5 : i / (w.length - 1));
+          const y = pad + (H - 2*pad) * (max - p.weight) / span;
+          return `<circle cx="${x}" cy="${y}" r="4" fill="#3ddc97"/>`;
+        }).join('')}
+      </svg>
+      <div style="font-size:11px;color:var(--text-dim);margin-top:4px">
+        ${fmtDate(w[0].date)} — ${fmtDate(w[w.length-1].date)} • последний: ${w[w.length-1].weight} кг
+      </div>`;
+    } else {
+      weightChart = '<div class="empty" style="padding:20px">Записей нет. Добавьте первый вес!</div>';
+    }
+
+    return `
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="label">Всего тренировок</div><div class="value accent">${total}</div></div>
+        <div class="kpi-card"><div class="label">Серия дней</div><div class="value warning">${streak}</div></div>
+        <div class="kpi-card"><div class="label">На этой неделе</div><div class="value success">${weekCount}/${this.data.goal}</div></div>
+        <div class="kpi-card"><div class="label">Средний вес</div><div class="value gold">${latestW}</div></div>
+      </div>
+
+      <div class="card">
+        <h2>📈 Активность за 30 дней</h2>
+        <div class="heatmap">${heat}</div>
+        <button class="btn small ghost" style="margin-top:10px" onclick="App.editGoal()">🎯 Цель: ${this.data.goal} трен./нед.</button>
+      </div>
+
+      <div class="card">
+        <h2>💪 По группам мышц</h2>
+        ${groupBars}
+      </div>
+
+      <div class="card">
+        <h2>⚖️ Дневник веса</h2>
+        ${weightChart}
+        <button class="btn" onclick="App.addWeight()">➕ Записать вес</button>
+      </div>
+
+      <div class="card">
+        <h2>💾 Данные</h2>
+        <button class="btn ghost" onclick="App.exportData()">📤 Экспорт (JSON)</button>
+        <button class="btn ghost" onclick="App.importData()">📥 Импорт</button>
+        <button class="btn danger" onclick="App.resetAll()">🗑 Сбросить всё</button>
+      </div>`;
+  },
+  editGoal() {
+    const n = prompt('Цель тренировок в неделю (1-7):', this.data.goal);
+    if (!n) return;
+    const v = parseInt(n);
+    if (v >= 1 && v <= 7) { this.data.goal = v; this.save(); this.render(); }
+  },
+  addWeight() {
+    const cur = this.data.weights.length ? this.data.weights[this.data.weights.length-1].weight : 70;
+    const w = prompt('Вес (кг):', cur);
+    if (!w) return;
+    const v = parseFloat(w);
+    if (!v || v < 20 || v > 300) return toast('Введите корректный вес');
+    const t = todayStr();
+    const i = this.data.weights.findIndex(x => x.date === t);
+    if (i >= 0) this.data.weights[i].weight = v;
+    else this.data.weights.push({ date: t, weight: v });
+    this.data.weights.sort((a,b) => a.date.localeCompare(b.date));
+    this.save(); this.render();
+  },
+  exportData() {
+    const data = JSON.stringify(this.data, null, 2);
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `fitness_backup_${todayStr()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('Данные выгружены');
+  },
+  importData() {
+    const input = document.createElement('input');
+    input.type = 'file'; input.accept = '.json';
+    input.onchange = e => {
+      const file = e.target.files[0];
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (!data.exercises) throw new Error();
+          this.data = data;
+          this.save();
+          this.render();
+          toast('Данные импортированы');
+        } catch { toast('Ошибка: неверный файл'); }
+      };
+      reader.readAsText(file);
+    };
+    input.click();
+  },
+  resetAll() {
+    if (!confirm('Точно удалить ВСЕ данные? Это действие нельзя отменить.')) return;
+    if (!confirm('Вы уверены? Резервную копию не сделать после удаления.')) return;
+    localStorage.removeItem(DB.KEY);
+    this.data = DB.empty();
+    location.reload();
+  },
+
+  // ============== ДОСТИЖЕНИЯ ==============
+  renderAchievements() {
+    const items = ACHIEVEMENTS.map(a => {
+      const unlocked = this.data.achievements.includes(a.code);
+      return `<div class="ach ${unlocked?'unlocked':''}">
+        <div class="icon">${a.icon}</div>
+        <div class="info"><div class="title">${a.title}</div>
+          <div class="desc">${a.desc}</div></div>
+        <div class="status">${unlocked?'✅':'🔒'}</div>
+      </div>`;
+    }).join('');
+    return `<div class="card"><h2>🏆 Достижения</h2>${items}</div>`;
+  },
+  checkAchievements() {
+    const total = Object.values(this.data.log).filter(l => l.completed).length;
+    const streak = this.getStreak();
+    const list = [];
+    const tryUnlock = (code, cond) => {
+      if (cond && !this.data.achievements.includes(code)) {
+        this.data.achievements.push(code);
+        const a = ACHIEVEMENTS.find(x => x.code === code);
+        list.push(`${a.icon} ${a.title}`);
+      }
+    };
+    tryUnlock('first_workout', total >= 1);
+    tryUnlock('streak_3', streak >= 3);
+    tryUnlock('streak_7', streak >= 7);
+    tryUnlock('streak_30', streak >= 30);
+    tryUnlock('total_10', total >= 10);
+    tryUnlock('total_50', total >= 50);
+    tryUnlock('total_100', total >= 100);
+    if (list.length > 0) {
+      this.save();
+      setTimeout(() => toast('🏆 Новое достижение!\n' + list.join('\n')), 100);
+    }
+  },
+  getStreak() {
+    let streak = 0;
+    let d = 0;
+    if (!this.data.log[todayStr()]?.completed) d = 1;
+    while (this.data.log[dateOffset(-d)]?.completed) { streak++; d++; }
+    return streak;
+  },
+
+  // ============== МОДАЛКИ ==============
+  renderModal() {
+    const m = this.state.modal;
+    if (!m) return;
+    let body = '';
+
+    if (m.type === 'planEditor') {
+      const plan = this.data.plans.find(p => p.id === m.planId);
+      if (!plan) { this.state.modal = null; return; }
+      const exList = plan.exercises.length === 0
+        ? '<div class="empty" style="padding:20px">В плане пока нет упражнений</div>'
+        : plan.exercises.map(pe => {
+            const ex = this.data.exercises.find(e => e.id === pe.exId);
+            if (!ex) return '';
+            return `<div class="ex-row">
+              <div class="ex-info">
+                <div class="ex-name">${ex.name}</div>
+                <div class="ex-meta">${pe.sets} подх. × ${pe.reps} повт. • ⏱${pe.rest}с</div>
+              </div>
+              <button class="ex-btn" onclick="App.editPE(${pe.exId})">✏️</button>
+              <button class="ex-btn" style="background:var(--danger)" onclick="App.delPE(${pe.exId})">✕</button>
+            </div>`;
+          }).join('');
+      const exOptions = this.data.exercises.map(e =>
+        `<option value="${e.id}">${e.name} (${e.group})</option>`).join('');
+      body = `
+        <h3>📋 ${plan.name}</h3>
+        <button class="btn small ghost" onclick="App.renamePlan(${plan.id})">✏️ Переименовать</button>
+        <button class="btn small danger" onclick="App.deletePlan(${plan.id})" style="margin-left:6px">🗑 Удалить план</button>
+        <div style="margin-top:14px">${exList}</div>
+        <label>Добавить упражнение</label>
+        <select id="addExSelect">${exOptions}</select>
+        <div class="input-row" style="margin-top:6px">
+          <div><label style="margin-top:0">Подходы</label>
+            <input type="number" id="addSets" value="3" min="1" max="20"></div>
+          <div><label style="margin-top:0">Повторы</label>
+            <input type="number" id="addReps" value="10" min="1" max="100"></div>
+          <div><label style="margin-top:0">Отдых, с</label>
+            <input type="number" id="addRest" value="60" min="0" max="600"></div>
+        </div>
+        <button class="btn" onclick="App.addExToPlan(${plan.id})">➕ Добавить в план</button>`;
+    }
+    else if (m.type === 'instruction') {
+      const ex = this.data.exercises.find(e => e.id === m.exId);
+      if (!ex) { this.state.modal = null; return; }
+      body = `
+        <h3>📖 ${ex.name}</h3>
+        <div style="color:var(--accent);font-size:12px;font-weight:700">${ex.group}</div>
+        <div style="color:var(--text-dim);font-size:13px;margin-top:6px">${ex.description||''}</div>
+        <div class="instr-box">${ex.instruction}</div>`;
+    }
+    else if (m.type === 'newExercise') {
+      body = `
+        <h3>➕ Новое упражнение</h3>
+        <label>Название</label>
+        <input type="text" id="neName" placeholder="Например: Тяга блока">
+        <label>Группа мышц</label>
+        <input type="text" id="neGroup" placeholder="Спина / Грудь / Ноги...">
+        <label>Краткое описание</label>
+        <input type="text" id="neDesc" placeholder="Для чего упражнение">
+        <label>Техника выполнения</label>
+        <textarea rows="5" id="neInstr" placeholder="1. Встаньте прямо...&#10;2. ..."></textarea>
+        <button class="btn success" onclick="App.saveNewEx()">💾 Сохранить</button>`;
+    }
+    else if (m.type === 'editPE') {
+      const pe = m.pe;
+      const ex = this.data.exercises.find(e => e.id === pe.exId);
+      body = `
+        <h3>✏️ ${ex.name}</h3>
+        <div class="input-row">
+          <div><label style="margin-top:0">Подходы</label>
+            <input type="number" id="epSets" value="${pe.sets}" min="1" max="20"></div>
+          <div><label style="margin-top:0">Повторы</label>
+            <input type="number" id="epReps" value="${pe.reps}" min="1" max="100"></div>
+          <div><label style="margin-top:0">Отдых, с</label>
+            <input type="number" id="epRest" value="${pe.rest}" min="0" max="600"></div>
+        </div>
+        <button class="btn success" onclick="App.saveEditPE()">💾 Сохранить</button>`;
+    }
+
+    const backdrop = document.createElement('div');
+    backdrop.className = 'modal-backdrop';
+    backdrop.innerHTML = `<div class="modal" onclick="event.stopPropagation()">
+      <button class="close" onclick="App.closeModal()">✕</button>${body}</div>`;
+    backdrop.onclick = () => this.closeModal();
+    document.body.appendChild(backdrop);
+  },
+
+  closeModal() {
+    this.state.modal = null;
+    document.querySelectorAll('.modal-backdrop').forEach(e => e.remove());
+  },
+
+  addExToPlan(planId) {
+    const plan = this.data.plans.find(p => p.id === planId);
+    if (!plan) return;
+    const exId = +document.getElementById('addExSelect').value;
+    const sets = +document.getElementById('addSets').value;
+    const reps = +document.getElementById('addReps').value;
+    const rest = +document.getElementById('addRest').value;
+    if (!exId || !sets || !reps) return toast('Заполните все поля');
+    plan.exercises.push({ exId, sets, reps, rest });
+    this.save(); this.closeModal();
+    this.state.modal = { type: 'planEditor', planId };
+    this.render();
+  },
+  delPE(exId) {
+    const planId = this.state.modal.planId;
+    const plan = this.data.plans.find(p => p.id === planId);
+    if (!plan) return;
+    plan.exercises = plan.exercises.filter(pe => pe.exId !== exId);
+    this.save(); this.render();
+  },
+  editPE(exId) {
+    const planId = this.state.modal.planId;
+    const plan = this.data.plans.find(p => p.id === planId);
+    const pe = plan?.exercises.find(p => p.exId === exId);
+    if (!pe) return;
+    this.state.modal = { type: 'editPE', planId, pe: { ...pe } };
+    this.render();
+  },
+  saveEditPE() {
+    const m = this.state.modal;
+    const plan = this.data.plans.find(p => p.id === m.planId);
+    const pe = plan?.exercises.find(p => p.exId === m.pe.exId);
+    if (!pe) return;
+    pe.sets = +document.getElementById('epSets').value;
+    pe.reps = +document.getElementById('epReps').value;
+    pe.rest = +document.getElementById('epRest').value;
+    this.save();
+    this.state.modal = { type: 'planEditor', planId: m.planId };
+    this.render();
+  },
+  saveNewEx() {
+    const name = document.getElementById('neName').value.trim();
+    const group = document.getElementById('neGroup').value.trim() || 'Другое';
+    const desc = document.getElementById('neDesc').value.trim();
+    const instr = document.getElementById('neInstr').value.trim();
+    if (!name) return toast('Введите название');
+    const id = this.data.nextId++;
+    this.data.exercises.push({ id, name, group, description: desc, instruction: instr });
+    this.save(); this.closeModal(); this.render();
+    toast('Упражнение добавлено');
+  },
+
+  // ============== ТАЙМЕР ==============
+  startTimer(sec) {
+    if (!sec || sec <= 0) return;
+    this.state.timer.remaining = sec;
+    this.state.timer.active = true;
+    document.getElementById('timerBar').classList.add('active');
+    this.updateTimerBar();
+    if (this.state.timer.interval) clearInterval(this.state.timer.interval);
+    this.state.timer.interval = setInterval(() => this.timerTick(), 1000);
+    vibrate(50);
+  },
+  timerTick() {
+    this.state.timer.remaining--;
+    if (this.state.timer.remaining <= 0) {
+      this.resetTimer();
+      vibrate([200, 100, 200, 100, 200]);
+      toast('⏱ Отдых закончен!');
+      return;
+    }
+    this.updateTimerBar();
+  },
+  updateTimerBar() {
+    const t = this.state.timer;
+    if (!t.active) { document.getElementById('timerBar').classList.remove('active'); return; }
+    const m = Math.floor(t.remaining / 60);
+    const s = t.remaining % 60;
+    document.getElementById('timerText').textContent = `⏱ ${m}:${String(s).padStart(2,'0')}`;
+  },
+  pauseTimer() {
+    this.state.timer.active = false;
+    if (this.state.timer.interval) { clearInterval(this.state.timer.interval); this.state.timer.interval = null; }
+    document.getElementById('timerBar').classList.remove('active');
+  },
+  resetTimer() {
+    this.pauseTimer();
+    this.state.timer.remaining = 0;
+  },
+};
+
+App.init();
+document.addEventListener('gesturestart', e => e.preventDefault());
+</script>
+</body>
+</html>
