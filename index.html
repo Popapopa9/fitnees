@@ -12,6 +12,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237c5cff'/%3E%3Cg transform='translate(50 50) scale(1.35) translate(-50 -50)' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M42 22 h16 a12 12 0 0 1 12 12 v10 H30 V34 a12 12 0 0 1 12-12 z'/%3E%3Cpath d='M30 44 H70'/%3E%3Cline x1='42' y1='18' x2='42' y2='24'/%3E%3Cline x1='58' y1='18' x2='58' y2='24'/%3E%3Cline x1='38' y1='56' x2='58' y2='56'/%3E%3Cline x1='38' y1='64' x2='50' y2='64'/%3E%3Cline x1='38' y1='72' x2='46' y2='72'/%3E%3Cpath d='M60 70 l14-14 a4 4 0 0 1 6 6 l-14 14 -8 2 z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%237c5cff'/%3E%3Cg transform='translate(90 90) scale(2.4) translate(-50 -50)' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M42 22 h16 a12 12 0 0 1 12 12 v10 H30 V34 a12 12 0 0 1 12-12 z'/%3E%3Cpath d='M30 44 H70'/%3E%3Cline x1='42' y1='18' x2='42' y2='24'/%3E%3Cline x1='58' y1='18' x2='58' y2='24'/%3E%3Cline x1='38' y1='56' x2='58' y2='56'/%3E%3Cline x1='38' y1='64' x2='50' y2='64'/%3E%3Cline x1='38' y1='72' x2='46' y2='72'/%3E%3Cpath d='M60 70 l14-14 a4 4 0 0 1 6 6 l-14 14 -8 2 z'/%3E%3C/g%3E%3C/svg%3E">
 
+<!-- Google Fonts (подгружаются один раз, дальше кэшируются) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Lora:wght@400;600;700&family=Merriweather:wght@400;700&family=Pacifico&family=Caveat:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
@@ -19,7 +24,6 @@
   --bg:#1e1e2e; --panel:#2a2a3d; --panel-light:#35354d; --accent:#7c5cff;
   --accent-hover:#9d7fff; --success:#3ddc97; --warning:#ffb86b; --danger:#ff6b6b;
   --text:#e8e8f0; --text-dim:#a0a0b8; --border:#40405a; --gold:#ffd93d;
-  --skin:#f5d6b3; --skin-shadow:#e0b992;
   --font-size: 14px;
 }
 
@@ -29,20 +33,28 @@ body.light {
   --text:#1e1e2e; --text-dim:#6a6a8a; --border:#dcdef0; --gold:#e0b830;
 }
 
-body.font-small { font-size: 13px; }
-body.font-normal { font-size: 15px; }
-body.font-large { font-size: 17px; }
-body.font-xlarge { font-size: 19px; }
+/* Размеры шрифта */
+body.font-small  { --font-size: 13px; }
+body.font-normal { --font-size: 15px; }
+body.font-large  { --font-size: 17px; }
+body.font-xlarge { --font-size: 19px; }
 
-body.font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-body.font-serif { font-family: Georgia, 'Times New Roman', serif; }
-body.font-mono { font-family: 'Courier New', monospace; }
+/* ===== 8 ШРИФТОВ ===== */
+body.font-inter    { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+body.font-roboto   { font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+body.font-opensans { font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+body.font-system   { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+body.font-lora     { font-family: 'Lora', Georgia, 'Times New Roman', serif; }
+body.font-merri    { font-family: 'Merriweather', Georgia, 'Times New Roman', serif; }
+body.font-pacifico { font-family: 'Pacifico', cursive; }
+body.font-caveat   { font-family: 'Caveat', cursive; letter-spacing: 0.3px; }
+body.font-mono     { font-family: 'JetBrains Mono', 'Courier New', monospace; }
 
 html, body {
   background: var(--bg); color: var(--text);
   font-family: inherit; font-size: var(--font-size);
   overscroll-behavior: none; height: 100%; overflow: hidden;
-  transition: background 0.3s, color 0.3s;
+  transition: background 0.25s, color 0.25s;
 }
 
 #app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; max-width: 600px; margin: 0 auto; }
@@ -50,8 +62,7 @@ html, body {
 /* ШАПКА */
 .header {
   padding: 12px 16px 8px; display: flex; justify-content: space-between; align-items: center;
-  padding-top: max(12px, env(safe-area-inset-top));
-  gap: 10px;
+  padding-top: max(12px, env(safe-area-inset-top)); gap: 10px;
 }
 .header h1 { font-size: 1.2em; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 .header h1 svg { width: 22px; height: 22px; flex-shrink: 0; }
@@ -71,52 +82,49 @@ html, body {
   background: linear-gradient(135deg, var(--accent), var(--accent-hover));
   border: 2px solid var(--accent);
   box-shadow: 0 0 10px rgba(124, 92, 255, 0.35);
-  transition: transform 0.3s;
-  display: flex; align-items: center; justify-content: center;
-  overflow: hidden;
+  transition: transform 0.25s;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
 .avatar-svg:hover { transform: scale(1.06); }
 .avatar-svg svg { width: 100%; height: 100%; }
 
 /* КОНТЕНТ */
-.content { flex: 1; overflow-y: auto; padding: 0 12px 90px; -webkit-overflow-scrolling: touch; }
+.content { flex: 1; overflow-y: auto; padding: 0 12px 95px; -webkit-overflow-scrolling: touch; }
 
-/* НИЖНЯЯ НАВИГАЦИЯ — без пузыря */
+/* ===== НИЖНЯЯ НАВИГАЦИЯ — БЕЗ ПУЗЫРЯ ===== */
 .nav {
-  position: fixed; bottom: 0; left: 0; right: 0; background: var(--panel);
-  display: flex; align-items: center; justify-content: space-around;
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--panel);
+  display: flex; align-items: stretch; justify-content: space-around;
   padding: 6px 4px max(6px, env(safe-area-inset-bottom));
-  border-top: 1px solid var(--border); z-index: 100;
-  max-width: 600px; margin: 0 auto;
+  border-top: 1px solid var(--border);
+  z-index: 100; max-width: 600px; margin: 0 auto;
 }
-.nav button {
-  flex: 1; background: none; border: none; color: var(--text-dim); font-size: 0.7em;
-  padding: 6px 2px; cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
-  min-width: 0;
+.nav > button {
+  flex: 1; background: transparent; border: none; color: var(--text-dim);
+  font-size: 0.7em; padding: 6px 2px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 0; height: 56px;
 }
-.nav button .icon { font-size: 22px; }
-.nav button.active { color: var(--accent); font-weight: 700; }
+.nav > button .icon { font-size: 22px; line-height: 1; }
+.nav > button.active { color: var(--accent); font-weight: 700; }
 
 .nav-plus-wrap {
-  flex: 0 0 auto; width: 54px;
-  display: flex; justify-content: center; align-items: center;
+  flex: 0 0 auto; width: 56px;
+  display: flex; align-items: center; justify-content: center;
 }
-
 .nav-plus {
-  width: 42px; height: 42px; border-radius: 50%;
+  width: 44px; height: 44px; border-radius: 50%;
   background: var(--accent);
-  border: none; color: white; font-size: 24px; font-weight: 400;
-  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  border: none; color: #fff;
+  font-size: 26px; font-weight: 400; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  padding-bottom: 3px;
+  cursor: pointer;
   box-shadow: none;
   transition: background 0.15s, transform 0.1s;
-  padding-bottom: 2px;
-  line-height: 1;
 }
-.nav-plus:active {
-  transform: scale(0.92);
-  background: var(--accent-hover);
-}
+.nav-plus:active { transform: scale(0.92); background: var(--accent-hover); }
 
 /* Быстрое меню */
 .quick-menu {
@@ -137,9 +145,9 @@ html, body {
   background: var(--panel-light); border: none; color: var(--text);
   padding: 14px 16px; border-radius: 14px; margin-bottom: 8px;
   width: 100%; cursor: pointer; font-size: 1em; text-align: left;
-  transition: background 0.15s;
+  font-family: inherit; transition: background 0.15s;
 }
-.quick-action:hover, .quick-action:active { background: var(--accent); color: white; }
+.quick-action:active { background: var(--accent); color: #fff; }
 .quick-action .qa-icon { font-size: 24px; }
 .quick-action .qa-text { flex: 1; font-weight: 600; }
 
@@ -147,11 +155,11 @@ html, body {
 .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 8px 0 12px; }
 .day {
   background: var(--panel); border: none; color: var(--text-dim); padding: 8px 2px;
-  border-radius: 10px; font-size: 0.7em; cursor: pointer;
+  border-radius: 10px; font-size: 0.7em; cursor: pointer; font-family: inherit;
   display: flex; flex-direction: column; align-items: center; gap: 2px;
 }
 .day .dnum { font-size: 0.85em; opacity: 0.7; }
-.day.active { background: var(--accent); color: white; font-weight: 700; }
+.day.active { background: var(--accent); color: #fff; font-weight: 700; }
 .day.today { box-shadow: 0 0 0 2px var(--success) inset; }
 
 /* КАРТОЧКИ */
@@ -175,16 +183,17 @@ html, body {
 .ex-name { font-weight: 700; font-size: 0.95em; margin-bottom: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ex-meta { color: var(--text-dim); font-size: 0.75em; }
 .ex-btn {
-  background: var(--accent); color: white; border: none; padding: 8px 10px;
+  background: var(--accent); color: #fff; border: none; padding: 8px 10px;
   border-radius: 8px; font-size: 0.85em; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  font-family: inherit;
 }
 .ex-btn.timer { background: var(--panel); color: var(--warning); }
 
 /* КНОПКИ */
 .btn {
-  background: var(--accent); color: white; border: none; padding: 12px 20px;
-  border-radius: 12px; font-size: 0.95em; font-weight: 700; cursor: pointer; width: 100%; margin-top: 8px;
-  font-family: inherit;
+  background: var(--accent); color: #fff; border: none; padding: 12px 20px;
+  border-radius: 12px; font-size: 0.95em; font-weight: 700; cursor: pointer;
+  width: 100%; margin-top: 8px; font-family: inherit;
 }
 .btn.success { background: var(--success); color: #0a0a12; }
 .btn.danger { background: var(--danger); }
@@ -218,6 +227,7 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
   max-height: 88vh; overflow-y: auto; position: relative;
   animation: slideUp 0.25s ease;
 }
+.modal.no-anim { animation: none !important; }
 .modal h3 { font-size: 1.1em; margin-bottom: 14px; padding-right: 40px; }
 .modal .close {
   position: absolute; top: 14px; right: 16px; background: var(--panel-light);
@@ -226,10 +236,7 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 }
 
 /* ТАБЛИЦА ПЛАНА */
-.plan-table-wrap {
-  background: var(--panel-light); border-radius: 12px; overflow-x: auto;
-  margin-bottom: 8px;
-}
+.plan-table-wrap { background: var(--panel-light); border-radius: 12px; overflow-x: auto; margin-bottom: 8px; }
 .plan-table { width: 100%; border-collapse: collapse; font-size: 0.85em; min-width: 320px; }
 .plan-table th {
   background: var(--panel); color: var(--text-dim);
@@ -305,8 +312,9 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 
 /* TOAST */
 .toast {
-  position: fixed; bottom: 100px; left: 50%;
-  transform: translateX(-50%) translateY(100px); background: var(--panel-light); color: var(--text);
+  position: fixed; bottom: 105px; left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--panel-light); color: var(--text);
   padding: 12px 20px; border-radius: 12px; font-size: 0.9em; font-weight: 600;
   box-shadow: 0 4px 20px rgba(0,0,0,0.5); z-index: 300; transition: transform 0.3s;
   border: 1px solid var(--border); white-space: pre-line; text-align: center; max-width: 90%;
@@ -332,7 +340,7 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
   display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.8em;
   background: var(--panel-light); color: var(--text-dim); margin: 2px; cursor: pointer;
 }
-.chip.active { background: var(--accent); color: white; font-weight: 700; }
+.chip.active { background: var(--accent); color: #fff; font-weight: 700; }
 
 /* ИНСТРУКЦИЯ */
 .instr-box {
@@ -351,32 +359,33 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 .setting-row:last-child { border-bottom: none; }
 .setting-label { font-weight: 600; }
 .setting-desc { font-size: 0.8em; color: var(--text-dim); margin-top: 2px; }
-.setting-options { display: flex; gap: 6px; }
+.setting-options { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .opt-btn {
   background: var(--panel-light); border: 1.5px solid var(--border); color: var(--text);
   padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.85em; font-weight: 600;
   font-family: inherit;
 }
-.opt-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
+.opt-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 /* ВОДА */
 .water-card {
   background: linear-gradient(135deg, #4a90e2, #6fb1ff);
-  color: white; border-radius: 16px; padding: 16px; margin-bottom: 10px;
+  color: #fff; border-radius: 16px; padding: 16px; margin-bottom: 10px;
 }
 .water-card .water-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.water-card h2 { color: white; font-size: 1em; margin: 0; }
+.water-card h2 { color: #fff; font-size: 1em; margin: 0; }
 .water-count { font-size: 1.4em; font-weight: 700; }
 .water-glasses { display: flex; gap: 4px; flex-wrap: wrap; margin: 10px 0; }
 .water-glass {
-  width: 24px; height: 30px; border: 2px solid white; border-radius: 0 0 6px 6px;
+  width: 24px; height: 30px; border: 2px solid #fff; border-radius: 0 0 6px 6px;
   cursor: pointer; position: relative; overflow: hidden;
 }
 .water-glass.filled { background: rgba(255,255,255,0.85); }
 .water-btn-row { display: flex; gap: 8px; }
 .water-btn {
-  flex: 1; background: rgba(255,255,255,0.25); border: none; color: white;
+  flex: 1; background: rgba(255,255,255,0.25); border: none; color: #fff;
   padding: 10px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 1em;
+  font-family: inherit;
 }
 
 /* ИСТОРИЯ */
@@ -388,28 +397,33 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 .history-item .h-summary { font-size: 0.8em; color: var(--text-dim); }
 .history-item .h-note { font-size: 0.8em; color: var(--text-dim); margin-top: 4px; font-style: italic; }
 
-/* АВАТАР В НАСТРОЙКАХ */
+/* АВАТАР В РЕДАКТОРЕ */
 .avatar-editor { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 14px 0; }
 .avatar-preview {
   width: 140px; height: 140px; border-radius: 50%;
   background: linear-gradient(135deg, var(--accent), var(--accent-hover));
   border: 4px solid var(--accent);
   box-shadow: 0 0 20px rgba(124, 92, 255, 0.45);
-  display: flex; align-items: center; justify-content: center;
-  overflow: hidden;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
 .avatar-preview svg { width: 100%; height: 100%; }
 .avatar-controls { width: 100%; }
 .avatar-control-row {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 10px 0; border-bottom: 1px solid var(--border);
+  padding: 10px 0; border-bottom: 1px solid var(--border); gap: 10px;
 }
-.color-options { display: flex; gap: 6px; flex-wrap: wrap; }
+.color-options { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .color-dot {
   width: 28px; height: 28px; border-radius: 50%;
   border: 2px solid var(--border); cursor: pointer;
 }
 .color-dot.active { border-color: var(--accent); transform: scale(1.15); }
+
+/* Превью шрифта */
+.font-preview {
+  font-size: 1.1em; font-weight: 700; margin-top: 6px; padding: 10px;
+  background: var(--panel-light); border-radius: 10px; text-align: center;
+}
 </style>
 </head>
 <body>
@@ -444,7 +458,7 @@ const DB = {
       exercises: [], plans: [], log: {}, weights: [], achievements: [],
       goal: 4, nextId: 100, water: {}, waterGoal: 8,
       history: [],
-      settings: { theme: 'dark', font: 'sans', fontSize: 'normal', gender: 'male' },
+      settings: { theme: 'dark', font: 'inter', fontSize: 'normal', gender: 'male' },
       avatar: { hairColor: 0, outfitColor: 0, size: 1.0 },
     };
   }
@@ -452,6 +466,18 @@ const DB = {
 
 const HAIR_COLORS = ['#2a1a0a', '#5a3a1a', '#a06a3a', '#c9a26b', '#ffd93d', '#ff6b6b', '#7c5cff', '#3ddc97'];
 const OUTFIT_COLORS = ['#7c5cff', '#3ddc97', '#ff6b6b', '#4a90e2', '#ffb86b', '#ffd93d', '#e83e8c', '#20c997'];
+
+const FONTS = [
+  { id: 'inter',    name: 'Inter',      preview: 'Спорт и фитнес' },
+  { id: 'roboto',   name: 'Roboto',     preview: 'Спорт и фитнес' },
+  { id: 'opensans', name: 'Open Sans',  preview: 'Спорт и фитнес' },
+  { id: 'system',   name: 'Системный',  preview: 'Спорт и фитнес' },
+  { id: 'lora',     name: 'Lora',       preview: 'Спорт и фитнес' },
+  { id: 'merri',    name: 'Merriweather', preview: 'Спорт и фитнес' },
+  { id: 'pacifico', name: 'Pacifico',   preview: 'Спорт и фитнес' },
+  { id: 'caveat',   name: 'Caveat',     preview: 'Спорт и фитнес' },
+  { id: 'mono',     name: 'JetBrains Mono', preview: 'Спорт и фитнес' },
+];
 
 const SEED = [
   { name:"Приседания", group:"Ноги", desc:"Базовое упражнение для ног и ягодиц",
@@ -520,13 +546,12 @@ function vibrate(ms = 40) { if (navigator.vibrate) navigator.vibrate(ms); }
 function fmtDate(s) { const [y,m,d] = s.split('-'); return `${d}.${m}`; }
 function fmtDateFull(s) { const [y,m,d] = s.split('-'); const dt = new Date(s); const wd = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][dt.getDay()]; return `${wd}, ${d}.${m}.${y}`; }
 
-// ===================== КРАСИВЫЙ АВАТАР =====================
+// ===================== АВАТАР =====================
 function renderAvatarSVG(opts = {}) {
   const { gender = 'male', streak = 0, hairColor = 0, outfitColor = 0, size = 1.0 } = opts;
   const hair = HAIR_COLORS[hairColor % HAIR_COLORS.length];
   const outfit = OUTFIT_COLORS[outfitColor % OUTFIT_COLORS.length];
 
-  // Плавный рост от серии
   const tier = Math.min(1.45, 0.85 + Math.log(1 + streak) * 0.14);
   const s = size * tier;
 
@@ -535,7 +560,6 @@ function renderAvatarSVG(opts = {}) {
   const headR = gender === 'female' ? 11 : 12;
   const neckY = headCY + headR;
 
-  // Пропорции
   const shoulderW = gender === 'male' ? 17 + tier * 4 : 11 + tier * 1.5;
   const waistW = gender === 'female' ? 8 + tier * 0.6 : 13 + tier * 2;
   const hipW = gender === 'female' ? 15 + tier * 1.5 : 13 + tier * 2;
@@ -547,19 +571,16 @@ function renderAvatarSVG(opts = {}) {
   const skinShadow = gender === 'female' ? '#e6bfa0' : '#d9b48d';
   const lips = gender === 'female' ? '#e05a7a' : '#b97a6a';
 
-  // Руки
   const armW = gender === 'male' ? 5 + tier * 2.2 : 3.5 + tier * 0.8;
   const armY = bodyTop + 10;
   const armLen = 24;
   const armX = shoulderW + 1;
 
-  // Ноги
   const legW = gender === 'male' ? 7 + tier * 1.5 : 5 + tier * 0.6;
   const legGap = gender === 'male' ? 3 : 2;
   const legX1 = cx - legGap - legW;
   const legX2 = cx + legGap;
 
-  // Волосы
   let hairSVG = '';
   if (gender === 'female') {
     hairSVG = `
@@ -575,7 +596,6 @@ function renderAvatarSVG(opts = {}) {
     `;
   }
 
-  // Глаза и рот
   const eyeY = headCY + 1;
   const eyeOff = 4;
   const eyesSVG = `
@@ -594,7 +614,6 @@ function renderAvatarSVG(opts = {}) {
     <circle cx="${cx + 7}" cy="${eyeY + 4}" r="2.2" fill="#ff9aa8" opacity="0.55"/>
   ` : '';
 
-  // Туловище
   const bodyPath = gender === 'male'
     ? `M ${cx - shoulderW} ${bodyTop}
        Q ${cx - shoulderW - 2} ${bodyTop + 14} ${cx - waistW} ${bodyBottom}
@@ -675,13 +694,17 @@ const App = {
         try {
           const oldData = JSON.parse(old);
           Object.assign(this.data, oldData);
-          this.data.settings = { theme:'dark', font:'sans', fontSize:'normal', gender:'male' };
+          this.data.settings = { theme:'dark', font:'inter', fontSize:'normal', gender:'male' };
           this.data.avatar = { hairColor:0, outfitColor:0, size:1.0 };
           this.data.water = {};
           this.data.waterGoal = 8;
           this.data.history = [];
         } catch(e) {}
       }
+    }
+    // миграция старого значения шрифта
+    if (this.data.settings && !FONTS.some(f => f.id === this.data.settings.font)) {
+      this.data.settings.font = 'inter';
     }
     if (this.data.exercises.length === 0) {
       this.data.exercises = SEED.map((ex, i) => ({
@@ -698,10 +721,15 @@ const App = {
 
   applySettings() {
     const s = this.data.settings || {};
-    document.body.classList.remove('light', 'font-small', 'font-normal', 'font-large', 'font-xlarge', 'font-sans', 'font-serif', 'font-mono');
+    document.body.classList.remove(
+      'light',
+      'font-small','font-normal','font-large','font-xlarge',
+      'font-inter','font-roboto','font-opensans','font-system',
+      'font-lora','font-merri','font-pacifico','font-caveat','font-mono'
+    );
     if (s.theme === 'light') document.body.classList.add('light');
     document.body.classList.add('font-' + (s.fontSize || 'normal'));
-    document.body.classList.add('font-' + (s.font || 'sans'));
+    document.body.classList.add('font-' + (s.font || 'inter'));
   },
 
   setupPWA() {
@@ -779,7 +807,7 @@ const App = {
         </div>
       </div>
     `;
-    document.querySelectorAll('.nav button[data-tab]').forEach(b => {
+    document.querySelectorAll('.nav > button[data-tab]').forEach(b => {
       b.onclick = () => { this.state.tab = b.dataset.tab; this.render(); };
     });
     const c = document.getElementById('content');
@@ -995,7 +1023,7 @@ const App = {
   },
 
   renderSettings() {
-    const s = this.data.settings || { theme:'dark', font:'sans', fontSize:'normal', gender:'male' };
+    const s = this.data.settings || { theme:'dark', font:'inter', fontSize:'normal', gender:'male' };
     return `
       <div class="card">
         <h2>🎨 Оформление</h2>
@@ -1011,17 +1039,6 @@ const App = {
         </div>
         <div class="setting-row">
           <div>
-            <div class="setting-label">Шрифт</div>
-            <div class="setting-desc">Стиль текста</div>
-          </div>
-          <div class="setting-options">
-            <button class="opt-btn ${s.font==='sans'?'active':''}" onclick="App.setSetting('font','sans')">Sans</button>
-            <button class="opt-btn ${s.font==='serif'?'active':''}" onclick="App.setSetting('font','serif')">Serif</button>
-            <button class="opt-btn ${s.font==='mono'?'active':''}" onclick="App.setSetting('font','mono')">Mono</button>
-          </div>
-        </div>
-        <div class="setting-row">
-          <div>
             <div class="setting-label">Размер текста</div>
             <div class="setting-desc">Мелкий / крупный</div>
           </div>
@@ -1031,6 +1048,23 @@ const App = {
             <button class="opt-btn ${s.fontSize==='large'?'active':''}" onclick="App.setSetting('fontSize','large')">L</button>
             <button class="opt-btn ${s.fontSize==='xlarge'?'active':''}" onclick="App.setSetting('fontSize','xlarge')">XL</button>
           </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🔤 Шрифт</h2>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
+          ${FONTS.map(f => `
+            <button class="opt-btn ${s.font===f.id?'active':''}"
+              style="font-family:${f.id==='system'?'-apple-system, sans-serif':f.id==='inter'?'Inter,sans-serif':f.id==='roboto'?'Roboto,sans-serif':f.id==='opensans'?'Open Sans,sans-serif':f.id==='lora'?'Lora,serif':f.id==='merri'?'Merriweather,serif':f.id==='pacifico'?'Pacifico,cursive':f.id==='caveat'?'Caveat,cursive':'JetBrains Mono,monospace'}; padding:10px; text-align:center"
+              onclick="App.setSetting('font','${f.id}')">
+              <div style="font-size:1.1em">${f.name}</div>
+              <div style="font-size:0.75em;opacity:0.8">${f.preview}</div>
+            </button>
+          `).join('')}
+        </div>
+        <div class="font-preview" style="font-family:${s.font==='system'?'-apple-system, sans-serif':s.font==='inter'?'Inter,sans-serif':s.font==='roboto'?'Roboto,sans-serif':s.font==='opensans'?'Open Sans,sans-serif':s.font==='lora'?'Lora,serif':s.font==='merri'?'Merriweather,serif':s.font==='pacifico'?'Pacifico,cursive':s.font==='caveat'?'Caveat,cursive':'JetBrains Mono,monospace'}">
+          Пример текста: «Тренируйся и расти!»
         </div>
       </div>
 
@@ -1092,6 +1126,60 @@ const App = {
   editGoal() { this.state.modal = { type: 'editGoal', value: this.data.goal }; this.render(); },
   editWaterGoal() { this.state.modal = { type: 'editWaterGoal', value: this.data.waterGoal || 8 }; this.render(); },
   openAvatarEditor() { this.state.modal = { type: 'avatarEditor' }; this.render(); },
+
+  // ===== ЛИВОВОЕ ОБНОВЛЕНИЕ АВАТАРА (без дёргания окна) =====
+  updateAvatarLive(key, val) {
+    if (key === 'gender') {
+      this.data.settings.gender = val;
+    } else {
+      this.data.avatar[key] = val;
+    }
+    this.save();
+    // Обновляем превью и активные кнопки без пересоздания окна
+    this.refreshAvatarModal();
+    this.refreshHeaderAvatar();
+  },
+
+  refreshHeaderAvatar() {
+    const avatarWrap = document.querySelector('.avatar-wrap');
+    if (!avatarWrap) return;
+    const s = this.data.settings;
+    avatarWrap.querySelector('.avatar-svg').innerHTML = renderAvatarSVG({
+      gender: s.gender,
+      streak: this.getStreak(),
+      hairColor: this.data.avatar.hairColor,
+      outfitColor: this.data.avatar.outfitColor,
+      size: this.data.avatar.size,
+    });
+  },
+
+  refreshAvatarModal() {
+    const modal = document.querySelector('.modal');
+    if (!modal) return;
+    const s = this.data.settings;
+    const av = this.data.avatar;
+    const streak = this.getStreak();
+    const preview = modal.querySelector('.avatar-preview');
+    if (preview) {
+      preview.innerHTML = renderAvatarSVG({
+        gender: s.gender, streak,
+        hairColor: av.hairColor, outfitColor: av.outfitColor, size: av.size,
+      });
+    }
+    // Обновляем подсветку активных
+    modal.querySelectorAll('.opt-btn[data-av-key="gender"]').forEach(b => {
+      b.classList.toggle('active', b.dataset.avVal === s.gender);
+    });
+    modal.querySelectorAll('.color-dot[data-av-key="hairColor"]').forEach(d => {
+      d.classList.toggle('active', +d.dataset.avVal === av.hairColor);
+    });
+    modal.querySelectorAll('.color-dot[data-av-key="outfitColor"]').forEach(d => {
+      d.classList.toggle('active', +d.dataset.avVal === av.outfitColor);
+    });
+    modal.querySelectorAll('.opt-btn[data-av-key="size"]').forEach(b => {
+      b.classList.toggle('active', +b.dataset.avVal === av.size);
+    });
+  },
 
   renderStats() {
     const total = Object.values(this.data.log).filter(l => l.completed).length;
@@ -1276,6 +1364,10 @@ const App = {
   renderModal() {
     const m = this.state.modal;
     if (!m) return;
+
+    // Удаляем старую модалку, если уже есть, чтобы не было дублей
+    document.querySelectorAll('.modal-backdrop').forEach(e => e.remove());
+
     let body = '';
 
     if (m.type === 'newPlan') {
@@ -1432,7 +1524,7 @@ const App = {
       body = `
         <h3>👤 Персонаж</h3>
         <div class="avatar-editor">
-          <div class="avatar-preview" style="width:120px;height:120px">${renderAvatarSVG({
+          <div class="avatar-preview">${renderAvatarSVG({
             gender: s.gender, streak,
             hairColor: av.hairColor, outfitColor: av.outfitColor, size: av.size,
           })}</div>
@@ -1440,26 +1532,26 @@ const App = {
             <div class="avatar-control-row">
               <span>Пол</span>
               <div class="setting-options">
-                <button class="opt-btn ${s.gender==='male'?'active':''}" onclick="App.setSetting('gender','male')">♂ Муж.</button>
-                <button class="opt-btn ${s.gender==='female'?'active':''}" onclick="App.setSetting('gender','female')">♀ Жен.</button>
+                <button class="opt-btn ${s.gender==='male'?'active':''}" data-av-key="gender" data-av-val="male" onclick="App.updateAvatarLive('gender','male')">♂ Муж.</button>
+                <button class="opt-btn ${s.gender==='female'?'active':''}" data-av-key="gender" data-av-val="female" onclick="App.updateAvatarLive('gender','female')">♀ Жен.</button>
               </div>
             </div>
             <div class="avatar-control-row">
               <span>Цвет волос</span>
               <div class="color-options">
-                ${HAIR_COLORS.map((c,i) => `<div class="color-dot ${av.hairColor===i?'active':''}" style="background:${c}" onclick="App.setAvatar('hairColor',${i})"></div>`).join('')}
+                ${HAIR_COLORS.map((c,i) => `<div class="color-dot ${av.hairColor===i?'active':''}" data-av-key="hairColor" data-av-val="${i}" style="background:${c}" onclick="App.updateAvatarLive('hairColor',${i})"></div>`).join('')}
               </div>
             </div>
             <div class="avatar-control-row">
               <span>Цвет одежды</span>
               <div class="color-options">
-                ${OUTFIT_COLORS.map((c,i) => `<div class="color-dot ${av.outfitColor===i?'active':''}" style="background:${c}" onclick="App.setAvatar('outfitColor',${i})"></div>`).join('')}
+                ${OUTFIT_COLORS.map((c,i) => `<div class="color-dot ${av.outfitColor===i?'active':''}" data-av-key="outfitColor" data-av-val="${i}" style="background:${c}" onclick="App.updateAvatarLive('outfitColor',${i})"></div>`).join('')}
               </div>
             </div>
             <div class="avatar-control-row">
               <span>Размер</span>
               <div class="setting-options">
-                ${[0.8, 1.0, 1.2, 1.4].map(sz => `<button class="opt-btn ${av.size===sz?'active':''}" onclick="App.setAvatar('size',${sz})">${sz}x</button>`).join('')}
+                ${[0.8, 1.0, 1.2, 1.4].map(sz => `<button class="opt-btn ${av.size===sz?'active':''}" data-av-key="size" data-av-val="${sz}" onclick="App.updateAvatarLive('size',${sz})">${sz}x</button>`).join('')}
               </div>
             </div>
           </div>
@@ -1487,7 +1579,7 @@ const App = {
 
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop';
-    backdrop.innerHTML = `<div class="modal" onclick="event.stopPropagation()">
+    backdrop.innerHTML = `<div class="modal no-anim" onclick="event.stopPropagation()">
       <button class="close" onclick="App.closeModal()">✕</button>${body}</div>`;
     backdrop.onclick = () => this.closeModal();
     document.body.appendChild(backdrop);
@@ -1589,13 +1681,6 @@ const App = {
     const v = +document.getElementById('waterGoalInput').value;
     if (v >= 1 && v <= 20) this.data.waterGoal = v;
     this.save(); this.closeModal(); this.render();
-  },
-  setAvatar(key, val) {
-    this.data.avatar[key] = val;
-    this.save();
-    this.closeModal();
-    this.state.modal = { type: 'avatarEditor' };
-    this.render();
   },
 
   startTimer(sec) {
