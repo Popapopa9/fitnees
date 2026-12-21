@@ -32,7 +32,6 @@ body.light {
   --text:#1e1e2e; --text-dim:#6a6a8a; --border:#dcdef0; --gold:#e0b830;
 }
 
-/* АКЦЕНТНЫЕ ЦВЕТА */
 body.accent-purple { --accent:#7c5cff; --accent-hover:#9d7fff; }
 body.accent-blue   { --accent:#4a90e2; --accent-hover:#6fb1ff; }
 body.accent-green  { --accent:#2bb673; --accent-hover:#3ddc97; }
@@ -80,7 +79,7 @@ html, body {
 
 .avatar-wrap { position: relative; cursor: pointer; flex-shrink: 0; }
 .avatar-svg {
-  width: 46px; height: 46px; border-radius: 50%;
+  width: 48px; height: 48px; border-radius: 50%;
   background: linear-gradient(135deg, var(--accent), var(--accent-hover));
   border: 2px solid var(--accent);
   transition: transform 0.25s;
@@ -91,7 +90,7 @@ html, body {
 
 .content { flex: 1; overflow-y: auto; padding: 0 12px 95px; -webkit-overflow-scrolling: touch; }
 
-/* ===== НИЖНЯЯ ПАНЕЛЬ — БЕЗ ПУЗЫРЯ ===== */
+/* ===== НИЖНЯЯ ПАНЕЛЬ ===== */
 .nav {
   position: fixed; bottom: 0; left: 0; right: 0;
   background: var(--panel);
@@ -103,49 +102,39 @@ html, body {
 }
 .nav > button {
   flex: 1; background: transparent !important; border: none !important;
-  color: var(--text-dim); font-size: 0.7em; padding: 6px 2px;
+  color: var(--text-dim); font-size: 0.68em; padding: 6px 2px;
   cursor: pointer; font-family: inherit;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   min-width: 0; height: 56px;
   outline: none !important;
   -webkit-tap-highlight-color: transparent !important;
-  -webkit-appearance: none !important;
-  appearance: none !important;
+  -webkit-appearance: none !important; appearance: none !important;
   box-shadow: none !important;
 }
-.nav > button .icon { font-size: 22px; line-height: 1; }
+.nav > button .icon { font-size: 21px; line-height: 1; }
 .nav > button.active { color: var(--accent); font-weight: 700; }
 
 .nav-plus-wrap {
-  flex: 0 0 auto; width: 56px;
+  flex: 0 0 auto; width: 54px;
   display: flex; align-items: center; justify-content: center;
   background: transparent;
 }
-
-/* Кнопка + сделана как DIV, чтобы Android не рисовал ripple/пузырь */
 .nav-plus {
-  width: 44px; height: 44px; border-radius: 50%;
+  width: 42px; height: 42px; border-radius: 50%;
   background: var(--accent);
-  color: #fff;
-  font-size: 26px; font-weight: 400; line-height: 1;
+  color: #fff; font-size: 25px; font-weight: 400; line-height: 1;
   display: flex; align-items: center; justify-content: center;
-  padding-bottom: 3px;
-  cursor: pointer;
+  padding-bottom: 3px; cursor: pointer;
   user-select: none; -webkit-user-select: none;
   transition: background 0.15s, transform 0.1s;
-  box-shadow: none !important;
-  outline: none !important;
-  border: none !important;
+  box-shadow: none !important; outline: none !important; border: none !important;
   -webkit-tap-highlight-color: transparent !important;
-  -webkit-appearance: none !important;
-  appearance: none !important;
-  position: relative;
-  overflow: hidden;
+  -webkit-appearance: none !important; appearance: none !important;
+  position: relative; overflow: hidden;
 }
 .nav-plus::after, .nav-plus::before { display: none !important; }
 .nav-plus:active { transform: scale(0.92); background: var(--accent-hover); }
 
-/* Быстрое меню */
 .quick-menu {
   position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 250;
   display: none; align-items: flex-end;
@@ -206,8 +195,7 @@ html, body {
 .ex-btn {
   background: var(--accent); color: #fff; border: none; padding: 8px 10px;
   border-radius: 8px; font-size: 0.85em; font-weight: 700; cursor: pointer; flex-shrink: 0;
-  font-family: inherit;
-  -webkit-tap-highlight-color: transparent;
+  font-family: inherit; -webkit-tap-highlight-color: transparent;
 }
 .ex-btn.timer { background: var(--panel); color: var(--warning); }
 
@@ -322,7 +310,6 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
   padding: 4px 10px; border-radius: 6px; margin-left: 8px; cursor: pointer; font-weight: 700;
 }
 
-/* ===== TOAST СВЕРХУ ===== */
 .toast {
   position: fixed;
   top: max(14px, env(safe-area-inset-top));
@@ -373,8 +360,7 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 .opt-btn {
   background: var(--panel-light); border: 1.5px solid var(--border); color: var(--text);
   padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.85em; font-weight: 600;
-  font-family: inherit;
-  -webkit-tap-highlight-color: transparent;
+  font-family: inherit; -webkit-tap-highlight-color: transparent;
 }
 .opt-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
@@ -388,16 +374,14 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 .water-glasses { display: flex; gap: 4px; flex-wrap: wrap; margin: 10px 0; }
 .water-glass {
   width: 24px; height: 30px; border: 2px solid #fff; border-radius: 0 0 6px 6px;
-  cursor: pointer; position: relative; overflow: hidden;
-  transition: background 0.2s;
+  cursor: pointer; position: relative; overflow: hidden; transition: background 0.2s;
 }
 .water-glass.filled { background: rgba(255,255,255,0.85); }
 .water-btn-row { display: flex; gap: 8px; }
 .water-btn {
   flex: 1; background: rgba(255,255,255,0.25); border: none; color: #fff;
   padding: 10px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 1em;
-  font-family: inherit;
-  -webkit-tap-highlight-color: transparent;
+  font-family: inherit; -webkit-tap-highlight-color: transparent;
 }
 
 .history-item {
@@ -410,10 +394,9 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 
 .avatar-editor { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 14px 0; }
 .avatar-preview {
-  width: 140px; height: 140px; border-radius: 50%;
+  width: 150px; height: 150px; border-radius: 50%;
   background: linear-gradient(135deg, var(--accent), var(--accent-hover));
   border: 4px solid var(--accent);
-  box-shadow: 0 0 20px rgba(124, 92, 255, 0.45);
   display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
 .avatar-preview svg { width: 100%; height: 100%; }
@@ -434,14 +417,8 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
   background: var(--panel-light); border-radius: 10px; text-align: center;
 }
 
-/* ===== КАЛЕНДАРЬ ===== */
-.cal-grid {
-  display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
-}
-.cal-head {
-  text-align: center; font-size: 0.7em; color: var(--text-dim); font-weight: 700;
-  padding: 4px 0;
-}
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-head { text-align: center; font-size: 0.7em; color: var(--text-dim); font-weight: 700; padding: 4px 0; }
 .cal-day {
   aspect-ratio: 1; border-radius: 8px; background: var(--panel-light);
   display: flex; align-items: center; justify-content: center;
@@ -451,7 +428,6 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 .cal-day.today { box-shadow: 0 0 0 2px var(--accent) inset; }
 .cal-day.empty { background: transparent; }
 
-/* ===== ЛИЧНЫЕ РЕКОРДЫ ===== */
 .record-row {
   display: flex; justify-content: space-between; padding: 8px 0;
   border-bottom: 1px solid var(--border); font-size: 0.9em;
@@ -459,6 +435,40 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 .record-row:last-child { border-bottom: none; }
 .record-row .rec-name { flex: 1; }
 .record-row .rec-val { color: var(--gold); font-weight: 700; }
+
+/* ===== ТЕОРИЯ ===== */
+.theory-item {
+  background: var(--panel-light); border-radius: 12px; padding: 12px; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 10px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.theory-item .ti-info { flex: 1; min-width: 0; }
+.theory-item .ti-name { font-weight: 700; font-size: 0.95em; }
+.theory-item .ti-group { font-size: 0.78em; color: var(--text-dim); }
+.theory-item .ti-badge {
+  font-size: 0.75em; font-weight: 700; padding: 3px 8px; border-radius: 10px;
+  background: var(--success); color: #0a0a12; flex-shrink: 0;
+}
+.theory-item .ti-arrow { color: var(--text-dim); font-size: 18px; flex-shrink: 0; }
+.theory-progress {
+  height: 8px; background: var(--panel-light); border-radius: 4px; overflow: hidden; margin-top: 8px;
+}
+.theory-progress-fill { height: 100%; background: var(--success); border-radius: 4px; transition: width 0.4s; }
+.theory-section {
+  margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
+}
+.theory-section-title {
+  font-size: 0.85em; font-weight: 700; color: var(--success); margin-bottom: 8px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.theory-steps {
+  white-space: pre-line; font-size: 0.95em; line-height: 1.7;
+  background: var(--panel-light); border-radius: 12px; padding: 12px 14px;
+}
+.theory-mistakes {
+  white-space: pre-line; font-size: 0.9em; line-height: 1.6; color: var(--warning);
+  background: rgba(255,184,107,0.1); border-radius: 12px; padding: 12px 14px;
+}
 </style>
 </head>
 <body>
@@ -493,6 +503,7 @@ const DB = {
       exercises: [], plans: [], log: {}, weights: [], achievements: [],
       goal: 4, nextId: 100, water: {}, waterGoal: 8,
       history: [],
+      learned: [],
       settings: { theme: 'auto', accent: 'purple', font: 'inter', fontSize: 'normal', gender: 'male' },
       avatar: { hairColor: 0, outfitColor: 0, size: 1.0 },
     };
@@ -524,37 +535,53 @@ const FONTS = [
 
 const SEED = [
   { name:"Приседания", group:"Ноги", desc:"Базовое упражнение для ног и ягодиц",
-    instr:"1. Ноги на ширине плеч\n2. Таз назад, спина прямая\n3. Опуститесь до параллели бёдер с полом\n4. На выдохе вернитесь в исходное положение" },
+    instr:"1. Ноги на ширине плеч\n2. Таз назад, спина прямая\n3. Опуститесь до параллели бёдер с полом\n4. На выдохе вернитесь в исходное положение",
+    mistakes:"Колени заваливаются внутрь\nОтрыв пяток от пола\nОкругление спины\nСлишком быстрый темп" },
   { name:"Отжимания", group:"Грудь", desc:"Грудь, трицепс, плечи",
-    instr:"1. Упор лёжа, тело — прямая линия\n2. Локти под углом 45° к корпусу\n3. Опуститесь до 90° в локтях\n4. На выдохе выжмите себя вверх" },
+    instr:"1. Упор лёжа, тело — прямая линия\n2. Локти под углом 45° к корпусу\n3. Опуститесь до 90° в локтях\n4. На выдохе выжмите себя вверх",
+    mistakes:"Провисание таза\nЛокти разведены в стороны\nНеполная амплитуда\nШея вытянута вперёд" },
   { name:"Планка", group:"Кор", desc:"Статическое на кор",
-    instr:"1. Упор на предплечья и носки\n2. Тело — прямая линия\n3. Втяните живот, напрягите пресс\n4. Дышите ровно, не задерживайте дыхание" },
+    instr:"1. Упор на предплечья и носки\n2. Тело — прямая линия\n3. Втяните живот, напрягите пресс\n4. Дышите ровно, не задерживайте дыхание",
+    mistakes:"Таз задирается вверх\nПровисание поясницы\nЗадержка дыхания\nЛокти не под плечами" },
   { name:"Выпады", group:"Ноги", desc:"Ноги и равновесие",
-    instr:"1. Шагните вперёд одной ногой\n2. Опуститесь, оба колена до 90°\n3. Переднее колено — над стопой\n4. Оттолкнитесь передней ногой и вернитесь" },
+    instr:"1. Шагните вперёд одной ногой\n2. Опуститесь, оба колена до 90°\n3. Переднее колено — над стопой\n4. Оттолкнитесь передней ногой и вернитесь",
+    mistakes:"Переднее колено уходит за носок\nКорпус сильно наклоняется вперёд\nШирокий шаг — потеря равновесия" },
   { name:"Подтягивания", group:"Спина", desc:"Широчайшие мышцы",
-    instr:"1. Повисните на перекладине хватом чуть шире плеч\n2. На выдохе тянитесь грудью вверх\n3. Сводите лопатки вместе\n4. На вдохе медленно опуститесь" },
+    instr:"1. Повисните на перекладине хватом чуть шире плеч\n2. На выдохе тянитесь грудью вверх\n3. Сводите лопатки вместе\n4. На вдохе медленно опуститесь",
+    mistakes:"Раскачивание корпусом\nРывок в начале движения\nНеполное опускание\nПожимание плечами" },
   { name:"Скручивания", group:"Пресс", desc:"Прямые мышцы живота",
-    instr:"1. Лягте на спину, колени согнуты, стопы на полу\n2. Руки за голову или на груди\n3. На выдохе отрывайте лопатки от пола\n4. Поясница остаётся прижатой, не тяните себя за голову" },
+    instr:"1. Лягте на спину, колени согнуты, стопы на полу\n2. Руки за голову или на груди\n3. На выдохе отрывайте лопатки от пола\n4. Поясница остаётся прижатой, не тяните себя за голову",
+    mistakes:"Руки тянут голову вперёд\nОтрыв поясницы от пола\nРывковые движения\nЗадержка дыхания" },
   { name:"Берпи", group:"Всё тело", desc:"Жиросжигание и выносливость",
-    instr:"1. Из положения стоя присядьте, руки на пол\n2. Прыжком перейдите в упор лёжа\n3. Прыжком вернитесь к рукам\n4. Выпрыгните вверх с поднятыми руками" },
+    instr:"1. Из положения стоя присядьте, руки на пол\n2. Прыжком перейдите в упор лёжа\n3. Прыжком вернитесь к рукам\n4. Выпрыгните вверх с поднятыми руками",
+    mistakes:"Провисание таза в упоре\nМягкое приземление после прыжка\nНеполный выпрямление вверху" },
   { name:"Бег на месте", group:"Кардио", desc:"Разогрев и кардио",
-    instr:"1. Встаньте прямо\n2. Бегите на месте в среднем темпе\n3. Руки работают как при обычном беге\n4. Приземляйтесь на носки, мягко" },
+    instr:"1. Встаньте прямо\n2. Бегите на месте в среднем темпе\n3. Руки работают как при обычном беге\n4. Приземляйтесь на носки, мягко",
+    mistakes:"Приземление на всю стопу\nСутулость\nСкованные руки\nЧрезмерный наклон вперёд" },
   { name:"Гиперэкстензия", group:"Спина", desc:"Поясница и разгибатели",
-    instr:"1. Лягте на скамью для гиперэкстензии\n2. Стопы зафиксированы, руки на груди\n3. На выдохе поднимите корпус до прямой линии\n4. Не переразгибайтесь, плавно вниз" },
+    instr:"1. Лягте на скамью для гиперэкстензии\n2. Стопы зафиксированы, руки на груди\n3. На выдохе поднимите корпус до прямой линии\n4. Не переразгибайтесь, плавно вниз",
+    mistakes:"Переразгибание назад\nРывок вверх\nОкругление спины вниз\nСлишком высокая амплитуда" },
   { name:"Жим гантелей лёжа", group:"Грудь", desc:"Грудные мышцы с гантелями",
-    instr:"1. Лягте на скамью, гантели у груди\n2. На выдохе выжмите гантели вверх\n3. На вдохе медленно опустите\n4. Локти не разводите слишком широко" },
+    instr:"1. Лягте на скамью, гантели у груди\n2. На выдохе выжмите гантели вверх\n3. На вдохе медленно опустите\n4. Локти не разводите слишком широко",
+    mistakes:"Локти строго в стороны\nНеполное опускание\nОторванная поясница\nСлишком тяжёлый вес" },
   { name:"Становая тяга", group:"Спина", desc:"Мощное базовое упражнение",
-    instr:"1. Ноги на ширине таза, штанга у голеней\n2. Наклонитесь, спина прямая\n3. На выдохе встаньте, разгибая ноги и таз\n4. Не отклоняйтесь назад в верхней точке" },
+    instr:"1. Ноги на ширине таза, штанга у голеней\n2. Наклонитесь, спина прямая\n3. На выдохе встаньте, разгибая ноги и таз\n4. Не отклоняйтесь назад в верхней точке",
+    mistakes:"Округление спины\nШтанга далеко от ног\nРывок в начале подъёма\nПереразгибание вверху" },
   { name:"Жим штанги стоя", group:"Плечи", desc:"Дельтовидные мышцы",
-    instr:"1. Штанга на груди, хват чуть шире плеч\n2. На выдохе выжмите штангу вверх\n3. Голова слегка отведена назад\n4. На вдохе верните штангу к груди" },
+    instr:"1. Штанга на груди, хват чуть шире плеч\n2. На выдохе выжмите штангу вверх\n3. Голова слегка отведена назад\n4. На вдохе верните штангу к груди",
+    mistakes:"Прогиб в пояснице\nЛокти разведены в стороны\nНеполная амплитуда\nРывок в нижней точке" },
   { name:"Тяга гантели в наклоне", group:"Спина", desc:"Широчайшие и ромбовидные",
-    instr:"1. Наклонитесь вперёд, спина прямая\n2. Одна рука в упоре, другая с гантелей\n3. На выдохе тяните гантель к поясу\n4. Сводите лопатки, на вдохе опустите" },
+    instr:"1. Наклонитесь вперёд, спина прямая\n2. Одна рука в упоре, другая с гантелей\n3. На выдохе тяните гантель к поясу\n4. Сводите лопатки, на вдохе опустите",
+    mistakes:"Округление спины\nРывок вверх корпусом\nНеполная амплитуда\nСлишком большой вес" },
   { name:"Боковая планка", group:"Кор", desc:"Косые мышцы живота",
-    instr:"1. Лягте на бок, упор на предплечье\n2. Тело — прямая линия\n3. Таз не провисает\n4. Держите положение заданное время" },
+    instr:"1. Лягте на бок, упор на предплечье\n2. Тело — прямая линия\n3. Таз не провисает\n4. Держите положение заданное время",
+    mistakes:"Провисание таза\nЛокоть не под плечом\nНаклон корпуса вперёд\nЗадержка дыхания" },
   { name:"Подъём на бицепс", group:"Руки", desc:"Бицепс",
-    instr:"1. Встаньте прямо, гантели в руках\n2. На выдохе сгибайте руки к плечам\n3. Локти зафиксированы у корпуса\n4. На вдохе медленно опустите" },
+    instr:"1. Встаньте прямо, гантели в руках\n2. На выдохе сгибайте руки к плечам\n3. Локти зафиксированы у корпуса\n4. На вдохе медленно опустите",
+    mistakes:"Раскачивание корпусом\nЛокти уходят вперёд\nНеполное опускание\nРывковые движения" },
   { name:"Французский жим", group:"Руки", desc:"Трицепс",
-    instr:"1. Лягте на скамью, гантели над головой\n2. Сгибайте локти, опуская гантели за голову\n3. На выдохе разогните руки\n4. Локти зафиксированы" },
+    instr:"1. Лягте на скамью, гантели над головой\n2. Сгибайте локти, опуская гантели за голову\n3. На выдохе разогните руки\n4. Локти зафиксированы",
+    mistakes:"Локти разъезжаются в стороны\nРывок в нижней точке\nНеполная амплитуда\nСлишком тяжёлый вес" },
 ];
 
 const ACHIEVEMENTS = [
@@ -589,47 +616,50 @@ function vibrate(ms = 40) { if (navigator.vibrate) navigator.vibrate(ms); }
 function fmtDate(s) { const [y,m,d] = s.split('-'); return `${d}.${m}`; }
 function fmtDateFull(s) { const [y,m,d] = s.split('-'); const dt = new Date(s); const wd = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][dt.getDay()]; return `${wd}, ${d}.${m}.${y}`; }
 
-// ===================== АВАТАР =====================
+// ===================== УЛУЧШЕННЫЙ АВАТАР =====================
 function renderAvatarSVG(opts = {}) {
   const { gender = 'male', streak = 0, hairColor = 0, outfitColor = 0, size = 1.0 } = opts;
   const hair = HAIR_COLORS[hairColor % HAIR_COLORS.length];
   const outfit = OUTFIT_COLORS[outfitColor % OUTFIT_COLORS.length];
 
-  const tier = Math.min(1.45, 0.85 + Math.log(1 + streak) * 0.14);
+  // Плавный рост от серии: 0 → 0.88, 7 → 1.04, 30 → 1.22, 100 → 1.44
+  const tier = Math.min(1.44, 0.88 + Math.log(1 + streak) * 0.13);
   const s = size * tier;
 
   const cx = 50;
-  const headCY = 30;
-  const headR = gender === 'female' ? 11 : 12;
+  const headCY = 28;
+  const headR = gender === 'female' ? 10.5 : 11.5;
   const neckY = headCY + headR;
 
-  const shoulderW = gender === 'male' ? 17 + tier * 4 : 11 + tier * 1.5;
-  const waistW = gender === 'female' ? 8 + tier * 0.6 : 13 + tier * 2;
-  const hipW = gender === 'female' ? 15 + tier * 1.5 : 13 + tier * 2;
+  // Пропорции: мужчины — V-образные плечи, женщины — талия + бёдра
+  const shoulderW = gender === 'male' ? 17 + tier * 5.5 : 11.5 + tier * 1.2;
+  const waistW = gender === 'female' ? 7.5 + tier * 0.4 : 12 + tier * 2.4;
+  const hipW = gender === 'female' ? 14.5 + tier * 1.8 : 12 + tier * 2.4;
   const bodyTop = neckY + 2;
-  const bodyBottom = 84;
+  const bodyBottom = 83;
   const legBottom = 98;
 
   const skin = gender === 'female' ? '#f8d9bd' : '#f0cfa8';
   const skinShadow = gender === 'female' ? '#e6bfa0' : '#d9b48d';
   const lips = gender === 'female' ? '#e05a7a' : '#b97a6a';
 
-  const armW = gender === 'male' ? 5 + tier * 2.2 : 3.5 + tier * 0.8;
-  const armY = bodyTop + 10;
-  const armLen = 24;
-  const armX = shoulderW + 1;
+  const armW = gender === 'male' ? 4.5 + tier * 2.8 : 3.2 + tier * 0.7;
+  const armY = bodyTop + 9;
+  const armLen = 23;
+  const armX = shoulderW + 1.5;
 
-  const legW = gender === 'male' ? 7 + tier * 1.5 : 5 + tier * 0.6;
+  const legW = gender === 'male' ? 7 + tier * 1.5 : 5.2 + tier * 0.6;
   const legGap = gender === 'male' ? 3 : 2;
   const legX1 = cx - legGap - legW;
   const legX2 = cx + legGap;
 
+  // Волосы
   let hairSVG = '';
   if (gender === 'female') {
     hairSVG = `
-      <ellipse cx="${cx}" cy="${headCY - 1}" rx="${headR + 5}" ry="${headR + 6}" fill="${hair}"/>
-      <path d="M ${cx - headR - 5} ${headCY} Q ${cx - headR - 9} ${headCY + 28} ${cx - headR - 4} ${headCY + 36} Q ${cx - headR + 2} ${headCY + 30} ${cx - headR + 1} ${headCY + 6} Z" fill="${hair}"/>
-      <path d="M ${cx + headR + 5} ${headCY} Q ${cx + headR + 9} ${headCY + 28} ${cx + headR + 4} ${headCY + 36} Q ${cx + headR - 2} ${headCY + 30} ${cx + headR - 1} ${headCY + 6} Z" fill="${hair}"/>
+      <ellipse cx="${cx}" cy="${headCY - 1}" rx="${headR + 5.5}" ry="${headR + 6}" fill="${hair}"/>
+      <path d="M ${cx - headR - 5.5} ${headCY} Q ${cx - headR - 9.5} ${headCY + 26} ${cx - headR - 4.5} ${headCY + 34} Q ${cx - headR + 1.5} ${headCY + 28} ${cx - headR + 0.5} ${headCY + 6} Z" fill="${hair}"/>
+      <path d="M ${cx + headR + 5.5} ${headCY} Q ${cx + headR + 9.5} ${headCY + 26} ${cx + headR + 4.5} ${headCY + 34} Q ${cx + headR - 1.5} ${headCY + 28} ${cx + headR - 0.5} ${headCY + 6} Z" fill="${hair}"/>
       <ellipse cx="${cx}" cy="${headCY + 2}" rx="${headR - 1}" ry="${headR - 2}" fill="${skin}"/>
     `;
   } else {
@@ -639,24 +669,26 @@ function renderAvatarSVG(opts = {}) {
     `;
   }
 
+  // Лицо
   const eyeY = headCY + 1;
   const eyeOff = 4;
   const eyesSVG = `
-    <circle cx="${cx - eyeOff}" cy="${eyeY}" r="1.5" fill="#1e1e2e"/>
-    <circle cx="${cx + eyeOff}" cy="${eyeY}" r="1.5" fill="#1e1e2e"/>
-    <circle cx="${cx - eyeOff + 0.5}" cy="${eyeY - 0.5}" r="0.5" fill="white"/>
-    <circle cx="${cx + eyeOff + 0.5}" cy="${eyeY - 0.5}" r="0.5" fill="white"/>
-    <path d="M ${cx - 4} ${eyeY + 6} Q ${cx} ${eyeY + 8} ${cx + 4} ${eyeY + 6}" stroke="${lips}" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <circle cx="${cx - eyeOff}" cy="${eyeY}" r="1.6" fill="#1e1e2e"/>
+    <circle cx="${cx + eyeOff}" cy="${eyeY}" r="1.6" fill="#1e1e2e"/>
+    <circle cx="${cx - eyeOff + 0.5}" cy="${eyeY - 0.5}" r="0.55" fill="white"/>
+    <circle cx="${cx + eyeOff + 0.5}" cy="${eyeY - 0.5}" r="0.55" fill="white"/>
+    <path d="M ${cx - 4} ${eyeY + 5.5} Q ${cx} ${eyeY + 7.5} ${cx + 4} ${eyeY + 5.5}" stroke="${lips}" stroke-width="1.4" fill="none" stroke-linecap="round"/>
   `;
   const lashesSVG = gender === 'female' ? `
     <path d="M ${cx - eyeOff - 2.5} ${eyeY - 1.5} L ${cx - eyeOff - 3.5} ${eyeY - 3.5}" stroke="#1e1e2e" stroke-width="1" stroke-linecap="round"/>
     <path d="M ${cx + eyeOff + 2.5} ${eyeY - 1.5} L ${cx + eyeOff + 3.5} ${eyeY - 3.5}" stroke="#1e1e2e" stroke-width="1" stroke-linecap="round"/>
   ` : '';
   const blushSVG = gender === 'female' ? `
-    <circle cx="${cx - 7}" cy="${eyeY + 4}" r="2.2" fill="#ff9aa8" opacity="0.55"/>
-    <circle cx="${cx + 7}" cy="${eyeY + 4}" r="2.2" fill="#ff9aa8" opacity="0.55"/>
+    <circle cx="${cx - 7}" cy="${eyeY + 3.5}" r="2.4" fill="#ff9aa8" opacity="0.55"/>
+    <circle cx="${cx + 7}" cy="${eyeY + 3.5}" r="2.4" fill="#ff9aa8" opacity="0.55"/>
   ` : '';
 
+  // Туловище
   const bodyPath = gender === 'male'
     ? `M ${cx - shoulderW} ${bodyTop}
        Q ${cx - shoulderW - 2} ${bodyTop + 14} ${cx - waistW} ${bodyBottom}
@@ -674,8 +706,8 @@ function renderAvatarSVG(opts = {}) {
   const neck = `<rect x="${cx - 3.5}" y="${neckY - 2}" width="7" height="6" rx="2" fill="${skinShadow}"/>`;
 
   const shortsPath = gender === 'male'
-    ? `<path d="M ${cx - waistW - 1} ${bodyBottom - 12} L ${cx + waistW + 1} ${bodyBottom - 12} L ${cx + waistW + 2} ${bodyBottom} L ${cx + 3} ${bodyBottom} L ${cx} ${bodyBottom - 5} L ${cx - 3} ${bodyBottom} L ${cx - waistW - 2} ${bodyBottom} Z" fill="${outfit}"/>`
-    : `<path d="M ${cx - waistW - 1} ${bodyBottom - 14} L ${cx + waistW + 1} ${bodyBottom - 14} L ${cx + hipW + 1} ${bodyBottom} L ${cx + 3} ${bodyBottom} L ${cx} ${bodyBottom - 6} L ${cx - 3} ${bodyBottom} L ${cx - hipW - 1} ${bodyBottom} Z" fill="${outfit}"/>`;
+    ? `<path d="M ${cx - waistW - 1} ${bodyBottom - 13} L ${cx + waistW + 1} ${bodyBottom - 13} L ${cx + waistW + 2} ${bodyBottom} L ${cx + 3} ${bodyBottom} L ${cx} ${bodyBottom - 5} L ${cx - 3} ${bodyBottom} L ${cx - waistW - 2} ${bodyBottom} Z" fill="${outfit}"/>`
+    : `<path d="M ${cx - waistW - 1} ${bodyBottom - 15} L ${cx + waistW + 1} ${bodyBottom - 15} L ${cx + hipW + 1} ${bodyBottom} L ${cx + 3} ${bodyBottom} L ${cx} ${bodyBottom - 6} L ${cx - 3} ${bodyBottom} L ${cx - hipW - 1} ${bodyBottom} Z" fill="${outfit}"/>`;
 
   const topSVG = gender === 'female' ? `
     <path d="M ${cx - shoulderW} ${bodyTop}
@@ -684,26 +716,39 @@ function renderAvatarSVG(opts = {}) {
              Q ${cx} ${bodyTop + 19} ${cx - waistW - 2} ${bodyTop + 16} Z" fill="${outfit}" opacity="0.92"/>
   ` : '';
 
-  const highlightSVG = gender === 'male' ? `
-    <ellipse cx="${cx - shoulderW + 5}" cy="${bodyTop + 6}" rx="4" ry="6" fill="${skin}" opacity="0.6"/>
-    <ellipse cx="${cx + shoulderW - 5}" cy="${bodyTop + 6}" rx="4" ry="6" fill="${skin}" opacity="0.6"/>
+  // Мускулатура мужчин (при серии)
+  const musclesSVG = gender === 'male' && tier > 1.0 ? `
+    <ellipse cx="${cx - shoulderW + 5}" cy="${bodyTop + 7}" rx="4.5" ry="6.5" fill="${skin}" opacity="0.55"/>
+    <ellipse cx="${cx + shoulderW - 5}" cy="${bodyTop + 7}" rx="4.5" ry="6.5" fill="${skin}" opacity="0.55"/>
+    <path d="M ${cx - 8} ${bodyTop + 14} Q ${cx} ${bodyTop + 17} ${cx + 8} ${bodyTop + 14}" stroke="${skinShadow}" stroke-width="1" fill="none" opacity="0.5"/>
   ` : '';
+
+  // Кроссовки с подошвой
+  const shoesSVG = `
+    <rect x="${legX1 - 3}" y="${legBottom - 5}" width="${legW + 4}" height="5" rx="2.5" fill="white" opacity="0.85"/>
+    <rect x="${legX1 - 2}" y="${legBottom - 7}" width="${legW + 3}" height="5" rx="2.5" fill="${outfit}"/>
+    <rect x="${legX2 - 2}" y="${legBottom - 5}" width="${legW + 4}" height="5" rx="2.5" fill="white" opacity="0.85"/>
+    <rect x="${legX2 - 1}" y="${legBottom - 7}" width="${legW + 3}" height="5" rx="2.5" fill="${outfit}"/>
+  `;
+
+  // Пояс / резинка
+  const beltSVG = `<rect x="${cx - waistW}" y="${bodyBottom - 16}" width="${waistW * 2}" height="3" rx="1.5" fill="rgba(0,0,0,0.15)"/>`;
 
   return `
     <svg viewBox="0 0 100 108" xmlns="http://www.w3.org/2000/svg">
       <g transform="translate(50 54) scale(${s}) translate(-50 -54)">
         <rect x="${legX1}" y="${bodyBottom - 2}" width="${legW}" height="${legBottom - bodyBottom}" rx="${legW/2}" fill="${skin}"/>
         <rect x="${legX2}" y="${bodyBottom - 2}" width="${legW}" height="${legBottom - bodyBottom}" rx="${legW/2}" fill="${skin}"/>
-        <rect x="${legX1 - 2}" y="${legBottom - 4}" width="${legW + 3}" height="6" rx="3" fill="${outfit}"/>
-        <rect x="${legX2 - 1}" y="${legBottom - 4}" width="${legW + 3}" height="6" rx="3" fill="${outfit}"/>
+        ${shoesSVG}
         <ellipse cx="${cx - armX}" cy="${armY + armLen/2}" rx="${armW}" ry="${armLen/2}" fill="${skin}"/>
         <ellipse cx="${cx + armX}" cy="${armY + armLen/2}" rx="${armW}" ry="${armLen/2}" fill="${skin}"/>
         <circle cx="${cx - armX}" cy="${armY + armLen}" r="${armW * 0.9}" fill="${skin}"/>
         <circle cx="${cx + armX}" cy="${armY + armLen}" r="${armW * 0.9}" fill="${skin}"/>
         <path d="${bodyPath}" fill="${skin}"/>
-        ${highlightSVG}
+        ${musclesSVG}
         ${topSVG}
         ${shortsPath}
+        ${beltSVG}
         ${neck}
         ${hairSVG}
         <circle cx="${cx - headR + 0.5}" cy="${headCY + 2}" r="1.6" fill="${skinShadow}"/>
@@ -724,6 +769,8 @@ const App = {
     currentPlanId: null,
     exFilter: 'Все',
     exSearch: '',
+    theoryFilter: 'Все',
+    theorySearch: '',
     modal: null,
     timer: { active: false, remaining: 0, interval: null },
   },
@@ -742,15 +789,13 @@ const App = {
           this.data.water = {};
           this.data.waterGoal = 8;
           this.data.history = [];
+          this.data.learned = [];
         } catch(e) {}
       }
     }
-    // миграции
     if (!this.data.settings.accent) this.data.settings.accent = 'purple';
-    if (!this.data.settings.theme || this.data.settings.theme === 'dark') {
-      // оставляем как было, но если нет — auto
-      this.data.settings.theme = this.data.settings.theme || 'auto';
-    }
+    if (!this.data.settings.theme) this.data.settings.theme = 'auto';
+    if (!this.data.learned) this.data.learned = [];
     if (this.data.settings && !FONTS.some(f => f.id === this.data.settings.font)) {
       this.data.settings.font = 'inter';
     }
@@ -758,6 +803,7 @@ const App = {
       this.data.exercises = SEED.map((ex, i) => ({
         id: i + 1, name: ex.name, group: ex.group,
         description: ex.desc, instruction: ex.instr,
+        mistakes: ex.mistakes || '',
       }));
       this.data.nextId = Math.max(this.data.nextId, SEED.length + 1);
       DB.save(this.data);
@@ -766,12 +812,9 @@ const App = {
     this.setupPWA();
     this.render();
 
-    // слушаем системную тему
     if (window.matchMedia) {
       window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-        if (this.data.settings.theme === 'auto') {
-          this.applySettings();
-        }
+        if (this.data.settings.theme === 'auto') this.applySettings();
       });
     }
   },
@@ -785,15 +828,12 @@ const App = {
       'font-lora','font-merri','font-pacifico','font-caveat','font-mono',
       'accent-purple','accent-blue','accent-green','accent-orange','accent-pink','accent-teal'
     );
-
-    // тема
     let isLight = false;
     if (s.theme === 'light') isLight = true;
     else if (s.theme === 'auto') {
       isLight = window.matchMedia && !window.matchMedia('(prefers-color-scheme: dark)').matches;
     }
     if (isLight) document.body.classList.add('light');
-
     document.body.classList.add('font-' + (s.fontSize || 'normal'));
     document.body.classList.add('font-' + (s.font || 'inter'));
     document.body.classList.add('accent-' + (s.accent || 'purple'));
@@ -850,8 +890,8 @@ const App = {
         <div class="nav-plus-wrap">
           <div class="nav-plus" role="button" onclick="App.toggleQuickMenu()">+</div>
         </div>
+        ${this.navBtn('theory','📖','Теория')}
         ${this.navBtn('stats','📊','Статы')}
-        ${this.navBtn('settings','⚙️','Настр.')}
       </div>
       <div class="quick-menu" id="quickMenu" onclick="if(event.target.id==='quickMenu') App.toggleQuickMenu()">
         <div class="quick-menu-content" onclick="event.stopPropagation()">
@@ -871,6 +911,9 @@ const App = {
           <button class="quick-action" onclick="App.quickAction('history')">
             <span class="qa-icon">📜</span><span class="qa-text">История тренировок</span>
           </button>
+          <button class="quick-action" onclick="App.quickAction('settings')">
+            <span class="qa-icon">⚙️</span><span class="qa-text">Настройки</span>
+          </button>
         </div>
       </div>
     `;
@@ -880,6 +923,7 @@ const App = {
     const c = document.getElementById('content');
     if (this.state.tab === 'workout') c.innerHTML = this.renderWorkout();
     else if (this.state.tab === 'plans') c.innerHTML = this.renderPlans();
+    else if (this.state.tab === 'theory') c.innerHTML = this.renderTheory();
     else if (this.state.tab === 'stats') c.innerHTML = this.renderStats();
     else if (this.state.tab === 'settings') c.innerHTML = this.renderSettings();
     if (this.state.modal) this.renderModal();
@@ -902,6 +946,7 @@ const App = {
     else if (action === 'addWeight') this.addWeight();
     else if (action === 'addWater') this.addWater();
     else if (action === 'history') { this.state.modal = { type: 'history' }; this.render(); }
+    else if (action === 'settings') { this.state.tab = 'settings'; this.render(); }
   },
 
   renderDays() {
@@ -918,6 +963,7 @@ const App = {
   setDay(i) { this.state.dayIdx = i; this.state.currentPlanId = null; this.render(); },
   daysHtml() { return `<div class="days">${this.renderDays()}</div>`; },
 
+  // ===================== ТРЕНИРОВКА =====================
   renderWorkout() {
     const plans = this.data.plans.filter(p => p.day === this.state.dayIdx);
     if (plans.length === 0) {
@@ -1054,6 +1100,7 @@ const App = {
     this.save();
   },
 
+  // ===================== ПЛАНЫ =====================
   renderPlans() {
     const day = this.state.dayIdx;
     const plans = this.data.plans.filter(p => p.day === day);
@@ -1088,7 +1135,6 @@ const App = {
     this.state.modal = { type: 'renamePlan', planId, name: plan.name };
     this.render();
   },
-
   copyPlanToDay(planId) {
     const plan = this.data.plans.find(p => p.id === planId);
     if (!plan) return;
@@ -1105,12 +1151,213 @@ const App = {
       exercises: plan.exercises.map(pe => ({ ...pe })),
     };
     this.data.plans.push(copy);
-    this.save();
-    this.closeModal();
-    this.render();
+    this.save(); this.closeModal(); this.render();
     toast('План скопирован на ' + DAYS_FULL[targetDay]);
   },
 
+  // ===================== ТЕОРИЯ =====================
+  renderTheory() {
+    const s = this.state.theorySearch.toLowerCase();
+    const g = this.state.theoryFilter || 'Все';
+    const groups = ['Все', ...new Set(this.data.exercises.map(e => e.group))];
+    const learnedSet = new Set(this.data.learned || []);
+
+    const list = this.data.exercises.filter(e => {
+      if (g !== 'Все' && e.group !== g) return false;
+      if (s && !e.name.toLowerCase().includes(s) && !(e.description||'').toLowerCase().includes(s)) return false;
+      return true;
+    });
+
+    const chips = groups.map(gr =>
+      `<span class="chip ${gr===g?'active':''}" onclick="App.state.theoryFilter='${gr}'; App.render()">${gr}</span>`
+    ).join('');
+
+    const total = this.data.exercises.length;
+    const learnedCount = (this.data.learned || []).length;
+    const pct = total ? Math.round(learnedCount / total * 100) : 0;
+
+    const items = list.map(ex => {
+      const isLearned = learnedSet.has(ex.id);
+      return `<div class="theory-item" onclick="App.openTheory(${ex.id})">
+        <div class="ti-info">
+          <div class="ti-name">${ex.name}</div>
+          <div class="ti-group">${ex.group}</div>
+        </div>
+        ${isLearned ? '<div class="ti-badge">✓ Изучено</div>' : ''}
+        <div class="ti-arrow">›</div>
+      </div>`;
+    }).join('') || '<div class="empty"><div class="icon">🔍</div><div>Ничего не найдено</div></div>';
+
+    return `
+      <div class="card">
+        <h2>📖 Теория тренировок</h2>
+        <div style="font-size:0.85em;color:var(--text-dim);margin-bottom:8px">
+          Изучено: <b style="color:var(--success)">${learnedCount} / ${total}</b> (${pct}%)
+        </div>
+        <div class="theory-progress">
+          <div class="theory-progress-fill" style="width:${pct}%"></div>
+        </div>
+        <input type="text" placeholder="🔍 Поиск упражнения..." value="${this.state.theorySearch}"
+               oninput="App.state.theorySearch=this.value; App.render()"
+               style="margin-top:12px">
+        <div style="margin-top:8px">${chips}</div>
+      </div>
+      <div class="card">
+        <h2>Упражнения</h2>
+        ${items}
+      </div>`;
+  },
+
+  openTheory(exId) {
+    this.state.modal = { type: 'theoryDetail', exId };
+    this.render();
+  },
+
+  toggleLearned(exId) {
+    if (!this.data.learned) this.data.learned = [];
+    const idx = this.data.learned.indexOf(exId);
+    if (idx >= 0) this.data.learned.splice(idx, 1);
+    else this.data.learned.push(exId);
+    this.save();
+    vibrate(40);
+    this.render();
+  },
+
+  // ===================== СТАТИСТИКА =====================
+  getRecords() {
+    const rec = {};
+    Object.entries(this.data.log).forEach(([d, log]) => {
+      (log.exercises || []).forEach(exId => {
+        if (!rec[exId] || d > rec[exId]) rec[exId] = d;
+      });
+    });
+    const list = Object.entries(rec).map(([exId, lastDate]) => {
+      const ex = this.data.exercises.find(e => e.id === +exId);
+      const count = Object.values(this.data.log).filter(l => (l.exercises || []).includes(+exId)).length;
+      return { ex, count, lastDate };
+    }).filter(r => r.ex).sort((a,b) => b.count - a.count);
+    return list;
+  },
+
+  renderStats() {
+    const total = Object.values(this.data.log).filter(l => l.completed).length;
+    const streak = this.getStreak();
+    const weekStart = dateOffset(-todayIdx());
+    let weekCount = 0;
+    Object.entries(this.data.log).forEach(([d, l]) => {
+      if (l.completed && d >= weekStart && d <= todayStr()) weekCount++;
+    });
+    const latestW = this.data.weights.length
+      ? this.data.weights[this.data.weights.length-1].weight.toFixed(1) + ' кг'
+      : '—';
+
+    let heat = '';
+    for (let i = 29; i >= 0; i--) {
+      const d = dateOffset(-i);
+      const done = this.data.log[d]?.completed;
+      const isToday = d === todayStr();
+      heat += `<div class="heat-cell ${done?'done':''} ${isToday?'today':''}">${parseInt(d.slice(8))}</div>`;
+    }
+
+    const groupCounts = {};
+    Object.values(this.data.log).forEach(log => {
+      (log.exercises || []).forEach(exId => {
+        const ex = this.data.exercises.find(e => e.id === exId);
+        if (ex) groupCounts[ex.group] = (groupCounts[ex.group] || 0) + 1;
+      });
+    });
+    const sortedGroups = Object.entries(groupCounts).sort((a,b) => b[1] - a[1]);
+    const maxG = sortedGroups[0]?.[1] || 1;
+    const groupBars = sortedGroups.map(([name, cnt]) => `
+      <div class="bar-row">
+        <div class="name">${name}</div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${cnt/maxG*100}%"></div></div>
+        <div class="cnt">${cnt}</div>
+      </div>`).join('') || '<div class="empty" style="padding:20px">Нет данных — начните тренироваться!</div>';
+
+    let weightChart = '';
+    if (this.data.weights.length > 0) {
+      const w = this.data.weights.slice(-30);
+      const vals = w.map(x => x.weight);
+      const min = Math.min(...vals), max = Math.max(...vals);
+      const span = max - min || 1;
+      const W = 500, H = 140, pad = 20;
+      const points = w.map((p, i) => {
+        const x = pad + (W - 2*pad) * (w.length === 1 ? 0.5 : i / (w.length - 1));
+        const y = pad + (H - 2*pad) * (max - p.weight) / span;
+        return `${x},${y}`;
+      }).join(' ');
+      weightChart = `<svg class="weight-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+        <polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${points}"/>
+        ${w.map((p,i) => {
+          const x = pad + (W - 2*pad) * (w.length === 1 ? 0.5 : i / (w.length - 1));
+          const y = pad + (H - 2*pad) * (max - p.weight) / span;
+          return `<circle cx="${x}" cy="${y}" r="4" fill="var(--success)"/>`;
+        }).join('')}
+      </svg>`;
+    } else {
+      weightChart = '<div class="empty" style="padding:20px">Записей нет. Добавьте первый вес!</div>';
+    }
+
+    const records = this.getRecords();
+
+    return `
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="label">Всего тренировок</div><div class="value accent">${total}</div></div>
+        <div class="kpi-card"><div class="label">Серия дней</div><div class="value warning">${streak}</div></div>
+        <div class="kpi-card"><div class="label">На этой неделе</div><div class="value success">${weekCount}/${this.data.goal}</div></div>
+        <div class="kpi-card"><div class="label">Средний вес</div><div class="value gold">${latestW}</div></div>
+      </div>
+
+      <div class="card">
+        <h2>📈 Активность за 30 дней</h2>
+        <div class="heatmap">${heat}</div>
+        <button class="btn ghost" onclick="App.openMonthCalendar()" style="margin-top:10px">📅 Календарь на месяц</button>
+      </div>
+
+      <div class="card">
+        <h2>🏆 Личные рекорды</h2>
+        ${records.length === 0 ? '<div class="empty" style="padding:20px">Пока нет рекордов — начните!</div>' :
+          records.map(r => `
+            <div class="record-row">
+              <div class="rec-name">${r.ex.name} <span style="color:var(--text-dim);font-size:0.8em">(${r.ex.group})</span></div>
+              <div class="rec-val">${r.count} раз</div>
+            </div>`).join('')}
+      </div>
+
+      <div class="card">
+        <h2>💪 По группам мышц</h2>
+        ${groupBars}
+      </div>
+
+      <div class="card">
+        <h2>⚖️ Дневник веса</h2>
+        ${weightChart}
+        <button class="btn" onclick="App.addWeight()">➕ Записать вес</button>
+      </div>
+
+      <div class="card">
+        <h2>🏆 Достижения</h2>
+        ${ACHIEVEMENTS.map(a => {
+          const unlocked = this.data.achievements.includes(a.code);
+          return `<div class="ach ${unlocked?'unlocked':''}">
+            <div class="icon">${a.icon}</div>
+            <div class="info"><div class="title">${a.title}</div>
+              <div class="desc">${a.desc}</div></div>
+            <div class="status">${unlocked?'✅':'🔒'}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    `;
+  },
+  addWeight() {
+    const cur = this.data.weights.length ? this.data.weights[this.data.weights.length-1].weight : 70;
+    this.state.modal = { type: 'addWeight', value: cur };
+    this.render();
+  },
+  openProgress(exId) { this.state.modal = { type: 'progress', exId }; this.render(); },
+
+  // ===================== НАСТРОЙКИ =====================
   renderSettings() {
     const s = this.data.settings || { theme:'auto', accent:'purple', font:'inter', fontSize:'normal', gender:'male' };
     return `
@@ -1280,139 +1527,7 @@ const App = {
     });
   },
 
-  // ===== ЛИЧНЫЕ РЕКОРДЫ =====
-  getRecords() {
-    const rec = {};
-    Object.entries(this.data.log).forEach(([d, log]) => {
-      (log.exercises || []).forEach(exId => {
-        if (!rec[exId] || d > rec[exId]) rec[exId] = d;
-      });
-    });
-    const list = Object.entries(rec).map(([exId, lastDate]) => {
-      const ex = this.data.exercises.find(e => e.id === +exId);
-      const count = Object.values(this.data.log).filter(l => (l.exercises || []).includes(+exId)).length;
-      return { ex, count, lastDate };
-    }).filter(r => r.ex).sort((a,b) => b.count - a.count);
-    return list;
-  },
-
-  renderStats() {
-    const total = Object.values(this.data.log).filter(l => l.completed).length;
-    const streak = this.getStreak();
-    const weekStart = dateOffset(-todayIdx());
-    let weekCount = 0;
-    Object.entries(this.data.log).forEach(([d, l]) => {
-      if (l.completed && d >= weekStart && d <= todayStr()) weekCount++;
-    });
-    const latestW = this.data.weights.length
-      ? this.data.weights[this.data.weights.length-1].weight.toFixed(1) + ' кг'
-      : '—';
-
-    let heat = '';
-    for (let i = 29; i >= 0; i--) {
-      const d = dateOffset(-i);
-      const done = this.data.log[d]?.completed;
-      const isToday = d === todayStr();
-      heat += `<div class="heat-cell ${done?'done':''} ${isToday?'today':''}">${parseInt(d.slice(8))}</div>`;
-    }
-
-    const groupCounts = {};
-    Object.values(this.data.log).forEach(log => {
-      (log.exercises || []).forEach(exId => {
-        const ex = this.data.exercises.find(e => e.id === exId);
-        if (ex) groupCounts[ex.group] = (groupCounts[ex.group] || 0) + 1;
-      });
-    });
-    const sortedGroups = Object.entries(groupCounts).sort((a,b) => b[1] - a[1]);
-    const maxG = sortedGroups[0]?.[1] || 1;
-    const groupBars = sortedGroups.map(([name, cnt]) => `
-      <div class="bar-row">
-        <div class="name">${name}</div>
-        <div class="bar-bg"><div class="bar-fill" style="width:${cnt/maxG*100}%"></div></div>
-        <div class="cnt">${cnt}</div>
-      </div>`).join('') || '<div class="empty" style="padding:20px">Нет данных — начните тренироваться!</div>';
-
-    let weightChart = '';
-    if (this.data.weights.length > 0) {
-      const w = this.data.weights.slice(-30);
-      const vals = w.map(x => x.weight);
-      const min = Math.min(...vals), max = Math.max(...vals);
-      const span = max - min || 1;
-      const W = 500, H = 140, pad = 20;
-      const points = w.map((p, i) => {
-        const x = pad + (W - 2*pad) * (w.length === 1 ? 0.5 : i / (w.length - 1));
-        const y = pad + (H - 2*pad) * (max - p.weight) / span;
-        return `${x},${y}`;
-      }).join(' ');
-      weightChart = `<svg class="weight-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
-        <polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${points}"/>
-        ${w.map((p,i) => {
-          const x = pad + (W - 2*pad) * (w.length === 1 ? 0.5 : i / (w.length - 1));
-          const y = pad + (H - 2*pad) * (max - p.weight) / span;
-          return `<circle cx="${x}" cy="${y}" r="4" fill="var(--success)"/>`;
-        }).join('')}
-      </svg>`;
-    } else {
-      weightChart = '<div class="empty" style="padding:20px">Записей нет. Добавьте первый вес!</div>';
-    }
-
-    const records = this.getRecords();
-
-    return `
-      <div class="kpi-grid">
-        <div class="kpi-card"><div class="label">Всего тренировок</div><div class="value accent">${total}</div></div>
-        <div class="kpi-card"><div class="label">Серия дней</div><div class="value warning">${streak}</div></div>
-        <div class="kpi-card"><div class="label">На этой неделе</div><div class="value success">${weekCount}/${this.data.goal}</div></div>
-        <div class="kpi-card"><div class="label">Средний вес</div><div class="value gold">${latestW}</div></div>
-      </div>
-
-      <div class="card">
-        <h2>📈 Активность за 30 дней</h2>
-        <div class="heatmap">${heat}</div>
-      </div>
-
-      <div class="card">
-        <h2>🏆 Личные рекорды</h2>
-        ${records.length === 0 ? '<div class="empty" style="padding:20px">Пока нет рекордов — начните!</div>' :
-          records.map(r => `
-            <div class="record-row">
-              <div class="rec-name">${r.ex.name} <span style="color:var(--text-dim);font-size:0.8em">(${r.ex.group})</span></div>
-              <div class="rec-val">${r.count} раз</div>
-            </div>`).join('')}
-      </div>
-
-      <div class="card">
-        <h2>💪 По группам мышц</h2>
-        ${groupBars}
-      </div>
-
-      <div class="card">
-        <h2>⚖️ Дневник веса</h2>
-        ${weightChart}
-        <button class="btn" onclick="App.addWeight()">➕ Записать вес</button>
-      </div>
-
-      <div class="card">
-        <h2>🏆 Достижения</h2>
-        ${ACHIEVEMENTS.map(a => {
-          const unlocked = this.data.achievements.includes(a.code);
-          return `<div class="ach ${unlocked?'unlocked':''}">
-            <div class="icon">${a.icon}</div>
-            <div class="info"><div class="title">${a.title}</div>
-              <div class="desc">${a.desc}</div></div>
-            <div class="status">${unlocked?'✅':'🔒'}</div>
-          </div>`;
-        }).join('')}
-      </div>
-    `;
-  },
-  addWeight() {
-    const cur = this.data.weights.length ? this.data.weights[this.data.weights.length-1].weight : 70;
-    this.state.modal = { type: 'addWeight', value: cur };
-    this.render();
-  },
-  openProgress(exId) { this.state.modal = { type: 'progress', exId }; this.render(); },
-
+  // ===================== ЭКСПОРТ / ИМПОРТ =====================
   exportData() {
     const data = JSON.stringify(this.data, null, 2);
     const blob = new Blob([data], { type: 'application/json' });
@@ -1435,6 +1550,7 @@ const App = {
           const data = JSON.parse(ev.target.result);
           if (!data.exercises) throw new Error();
           this.data = data;
+          if (!this.data.learned) this.data.learned = [];
           this.applySettings();
           this.save(); this.render();
           toast('Данные импортированы');
@@ -1451,6 +1567,7 @@ const App = {
     location.reload();
   },
 
+  // ===================== ДОСТИЖЕНИЯ =====================
   checkAchievements() {
     const total = Object.values(this.data.log).filter(l => l.completed).length;
     const streak = this.getStreak();
@@ -1497,12 +1614,12 @@ const App = {
     this.render();
   },
 
-  // ===== КАЛЕНДАРЬ НА МЕСЯЦ =====
   openMonthCalendar() {
     this.state.modal = { type: 'monthCalendar', month: new Date().getMonth(), year: new Date().getFullYear() };
     this.render();
   },
 
+  // ===================== МОДАЛКИ =====================
   renderModal() {
     const m = this.state.modal;
     if (!m) return;
@@ -1600,6 +1717,33 @@ const App = {
         <div style="color:var(--text-dim);font-size:0.9em;margin-top:6px">${ex.description||''}</div>
         <div class="instr-box">${ex.instruction}</div>`;
     }
+    else if (m.type === 'theoryDetail') {
+      const ex = this.data.exercises.find(e => e.id === m.exId);
+      if (!ex) { this.state.modal = null; return; }
+      const isLearned = (this.data.learned || []).includes(ex.id);
+      body = `
+        <h3>📖 ${ex.name}</h3>
+        <div style="color:var(--accent);font-size:0.85em;font-weight:700">${ex.group}</div>
+        <div style="color:var(--text-dim);font-size:0.9em;margin-top:6px">${ex.description||''}</div>
+
+        <div class="theory-section">
+          <div class="theory-section-title">📋 Как выполнять</div>
+          <div class="theory-steps">${ex.instruction || 'Инструкция пока не добавлена'}</div>
+        </div>
+
+        ${ex.mistakes ? `
+        <div class="theory-section">
+          <div class="theory-section-title">⚠️ Частые ошибки</div>
+          <div class="theory-mistakes">${ex.mistakes}</div>
+        </div>` : ''}
+
+        <div style="display:flex;gap:8px;margin-top:16px">
+          <button class="btn ${isLearned?'ghost':'success'}" onclick="App.toggleLearned(${ex.id})">
+            ${isLearned ? '↩️ Снять отметку' : '✅ Отметить изученным'}
+          </button>
+          <button class="btn" onclick="App.quickAddFromTheory(${ex.id})">➕ В план</button>
+        </div>`;
+    }
     else if (m.type === 'newExercise') {
       body = `
         <h3>➕ Новое упражнение</h3>
@@ -1611,6 +1755,8 @@ const App = {
         <input type="text" id="neDesc" placeholder="Для чего упражнение">
         <label>Техника выполнения</label>
         <textarea rows="5" id="neInstr" placeholder="1. Встаньте прямо...&#10;2. ..."></textarea>
+        <label>Частые ошибки (необязательно)</label>
+        <textarea rows="3" id="neMistakes" placeholder="Что не делать"></textarea>
         <button class="btn success" onclick="App.saveNewEx()">💾 Сохранить</button>`;
     }
     else if (m.type === 'editPE') {
@@ -1733,7 +1879,7 @@ const App = {
       const { month, year } = m;
       const firstDay = new Date(year, month, 1);
       const daysInMonth = new Date(year, month + 1, 0).getDate();
-      const startWeekday = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1; // 0=Пн
+      const startWeekday = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1;
       const monthNames = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 
       let cells = '';
@@ -1795,6 +1941,7 @@ const App = {
     if (this.state.modal) this.renderModal();
   },
 
+  // ===================== ДЕЙСТВИЯ =====================
   saveNewPlan() {
     const name = document.getElementById('npName').value.trim();
     if (!name) return toast('Введите название');
@@ -1856,9 +2003,10 @@ const App = {
     const group = document.getElementById('neGroup').value.trim() || 'Другое';
     const desc = document.getElementById('neDesc').value.trim();
     const instr = document.getElementById('neInstr').value.trim();
+    const mistakes = document.getElementById('neMistakes').value.trim();
     if (!name) return toast('Введите название');
     const id = this.data.nextId++;
-    this.data.exercises.push({ id, name, group, description: desc, instruction: instr });
+    this.data.exercises.push({ id, name, group, description: desc, instruction: instr, mistakes });
     this.save(); this.closeModal(); this.render();
     toast('Упражнение добавлено');
   },
@@ -1884,6 +2032,32 @@ const App = {
     this.save(); this.closeModal(); this.render();
   },
 
+  // Быстрое добавление упражнения из теории в план на текущий день
+  quickAddFromTheory(exId) {
+    // Ищем план на сегодня или создаём
+    const dayPlans = this.data.plans.filter(p => p.day === todayIdx());
+    let plan;
+    if (dayPlans.length === 0) {
+      const id = this.data.nextId++;
+      plan = { id, day: todayIdx(), name: 'Тренировка', exercises: [] };
+      this.data.plans.push(plan);
+    } else {
+      plan = dayPlans[0];
+    }
+    // Проверяем, нет ли уже
+    if (plan.exercises.find(pe => pe.exId === exId)) {
+      toast('Упражнение уже есть в плане');
+      this.closeModal();
+      return;
+    }
+    plan.exercises.push({ exId, sets: 3, reps: 10, rest: 60 });
+    this.save();
+    this.closeModal();
+    this.render();
+    toast('Добавлено в план на сегодня');
+  },
+
+  // ===================== ТАЙМЕР =====================
   startTimer(sec) {
     if (!sec || sec <= 0) return;
     this.state.timer.remaining = sec;
