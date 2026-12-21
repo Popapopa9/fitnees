@@ -13,7 +13,6 @@
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%237c5cff'/%3E%3Cg transform='translate(90 90) scale(2.4) translate(-50 -50)' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M42 22 h16 a12 12 0 0 1 12 12 v10 H30 V34 a12 12 0 0 1 12-12 z'/%3E%3Cpath d='M30 44 H70'/%3E%3Cline x1='42' y1='18' x2='42' y2='24'/%3E%3Cline x1='58' y1='18' x2='58' y2='24'/%3E%3Cline x1='38' y1='56' x2='58' y2='56'/%3E%3Cline x1='38' y1='64' x2='50' y2='64'/%3E%3Cline x1='38' y1='72' x2='46' y2='72'/%3E%3Cpath d='M60 70 l14-14 a4 4 0 0 1 6 6 l-14 14 -8 2 z'/%3E%3C/g%3E%3C/svg%3E">
 
 <style>
-/* ====== БАЗОВЫЕ ПЕРЕМЕННЫЕ (ТЁМНАЯ ТЕМА) ====== */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
 :root {
@@ -24,20 +23,17 @@
   --font-size: 14px;
 }
 
-/* СВЕТЛАЯ ТЕМА */
 body.light {
   --bg:#f4f5fb; --panel:#ffffff; --panel-light:#eef0fa; --accent:#6c4dff;
   --accent-hover:#8a6fff; --success:#2bb673; --warning:#e89a3c; --danger:#e05a5a;
   --text:#1e1e2e; --text-dim:#6a6a8a; --border:#dcdef0; --gold:#e0b830;
 }
 
-/* РАЗМЕР ШРИФТА */
 body.font-small { font-size: 13px; }
 body.font-normal { font-size: 15px; }
 body.font-large { font-size: 17px; }
 body.font-xlarge { font-size: 19px; }
 
-/* ШРИФТ */
 body.font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
 body.font-serif { font-family: Georgia, 'Times New Roman', serif; }
 body.font-mono { font-family: 'Courier New', monospace; }
@@ -51,7 +47,7 @@ html, body {
 
 #app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; max-width: 600px; margin: 0 auto; }
 
-/* ====== ШАПКА ====== */
+/* ШАПКА */
 .header {
   padding: 12px 16px 8px; display: flex; justify-content: space-between; align-items: center;
   padding-top: max(12px, env(safe-area-inset-top));
@@ -60,47 +56,36 @@ html, body {
 .header h1 { font-size: 1.2em; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 .header h1 svg { width: 22px; height: 22px; flex-shrink: 0; }
 
-.streak-box {
-  display: flex; align-items: center; gap: 8px;
-}
+.streak-box { display: flex; align-items: center; gap: 8px; }
 .streak {
   background: var(--panel); color: var(--warning);
   padding: 6px 12px; border-radius: 20px; font-size: 0.9em; font-weight: 700;
-  display: flex; align-items: center; gap: 4px;
-  cursor: pointer;
+  display: flex; align-items: center; gap: 4px; cursor: pointer;
 }
 .streak.big { color: var(--success); }
 
-/* ====== АВАТАР ====== */
-.avatar-wrap {
-  position: relative; cursor: pointer;
-  flex-shrink: 0;
-}
+/* АВАТАР */
+.avatar-wrap { position: relative; cursor: pointer; flex-shrink: 0; }
 .avatar-svg {
-  width: 44px; height: 44px; border-radius: 50%;
+  width: 46px; height: 46px; border-radius: 50%;
   background: linear-gradient(135deg, var(--accent), var(--accent-hover));
   border: 2px solid var(--accent);
-  box-shadow: 0 0 12px rgba(124, 92, 255, 0.4);
+  box-shadow: 0 0 10px rgba(124, 92, 255, 0.35);
   transition: transform 0.3s;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
 }
-.avatar-svg:hover { transform: scale(1.08); }
-.avatar-badge {
-  position: absolute; bottom: -2px; right: -2px;
-  background: var(--gold); color: #0a0a12;
-  font-size: 9px; font-weight: 700;
-  padding: 1px 5px; border-radius: 8px;
-  border: 1.5px solid var(--bg);
-}
-.avatar-wrap.hidden { display: none; }
+.avatar-svg:hover { transform: scale(1.06); }
+.avatar-svg svg { width: 100%; height: 100%; }
 
-/* ====== КОНТЕНТ ====== */
+/* КОНТЕНТ */
 .content { flex: 1; overflow-y: auto; padding: 0 12px 90px; -webkit-overflow-scrolling: touch; }
 
-/* ====== НИЖНЯЯ НАВИГАЦИЯ С ЦЕНТРАЛЬНОЙ КНОПКОЙ ====== */
+/* НИЖНЯЯ НАВИГАЦИЯ — без пузыря */
 .nav {
   position: fixed; bottom: 0; left: 0; right: 0; background: var(--panel);
   display: flex; align-items: center; justify-content: space-around;
-  padding: 4px 4px max(4px, env(safe-area-inset-bottom));
+  padding: 6px 4px max(6px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--border); z-index: 100;
   max-width: 600px; margin: 0 auto;
 }
@@ -114,25 +99,28 @@ html, body {
 .nav button.active { color: var(--accent); font-weight: 700; }
 
 .nav-plus-wrap {
-  flex: 0 0 auto; width: 60px;
-  display: flex; justify-content: center;
-  position: relative;
+  flex: 0 0 auto; width: 54px;
+  display: flex; justify-content: center; align-items: center;
 }
-.nav-plus {
-  width: 54px; height: 54px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
-  border: none; color: white; font-size: 26px; font-weight: 300;
-  cursor: pointer; display: flex; align-items: center; justify-content: center;
-  margin-top: -26px;
-  box-shadow: 0 4px 14px rgba(124, 92, 255, 0.5);
-  transition: transform 0.15s;
-}
-.nav-plus:active { transform: scale(0.94); }
 
-/* Меню быстрых действий */
+.nav-plus {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--accent);
+  border: none; color: white; font-size: 24px; font-weight: 400;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  box-shadow: none;
+  transition: background 0.15s, transform 0.1s;
+  padding-bottom: 2px;
+  line-height: 1;
+}
+.nav-plus:active {
+  transform: scale(0.92);
+  background: var(--accent-hover);
+}
+
+/* Быстрое меню */
 .quick-menu {
-  position: fixed; bottom: 0; left: 0; right: 0; top: 0;
-  background: rgba(0,0,0,0.6); z-index: 250;
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 250;
   display: none; align-items: flex-end;
 }
 .quick-menu.open { display: flex; }
@@ -155,7 +143,7 @@ html, body {
 .quick-action .qa-icon { font-size: 24px; }
 .quick-action .qa-text { flex: 1; font-weight: 600; }
 
-/* ====== ДНИ ====== */
+/* ДНИ */
 .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 8px 0 12px; }
 .day {
   background: var(--panel); border: none; color: var(--text-dim); padding: 8px 2px;
@@ -166,11 +154,11 @@ html, body {
 .day.active { background: var(--accent); color: white; font-weight: 700; }
 .day.today { box-shadow: 0 0 0 2px var(--success) inset; }
 
-/* ====== КАРТОЧКИ ====== */
+/* КАРТОЧКИ */
 .card { background: var(--panel); border-radius: 16px; padding: 16px; margin-bottom: 10px; }
 .card h2 { font-size: 1.05em; font-weight: 700; margin-bottom: 12px; }
 
-/* ====== УПРАЖНЕНИЯ В ТРЕНИРОВКЕ ====== */
+/* УПРАЖНЕНИЯ */
 .ex-row {
   background: var(--panel-light); border-radius: 12px; padding: 10px; margin-bottom: 8px;
   display: flex; align-items: center; gap: 8px;
@@ -183,7 +171,7 @@ html, body {
   font-size: 16px; color: transparent;
 }
 .checkbox.checked { background: var(--success); border-color: var(--success); color: #0a0a12; }
-.ex-info { flex: 1; min-width: 0; }
+.ex-info { flex: 1; min-width: 0; cursor: pointer; }
 .ex-name { font-weight: 700; font-size: 0.95em; margin-bottom: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ex-meta { color: var(--text-dim); font-size: 0.75em; }
 .ex-btn {
@@ -192,7 +180,7 @@ html, body {
 }
 .ex-btn.timer { background: var(--panel); color: var(--warning); }
 
-/* ====== КНОПКИ ====== */
+/* КНОПКИ */
 .btn {
   background: var(--accent); color: white; border: none; padding: 12px 20px;
   border-radius: 12px; font-size: 0.95em; font-weight: 700; cursor: pointer; width: 100%; margin-top: 8px;
@@ -206,7 +194,7 @@ html, body {
 .btn-row { display: flex; gap: 8px; margin-top: 8px; }
 .btn-row .btn { margin-top: 0; }
 
-/* ====== ФОРМЫ ====== */
+/* ФОРМЫ */
 input, select, textarea {
   background: var(--panel-light); color: var(--text); border: 1px solid var(--border);
   border-radius: 10px; padding: 10px 12px; font-size: 0.95em; width: 100%; margin-top: 4px;
@@ -216,7 +204,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12px; }
 .input-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
-/* ====== МОДАЛКИ ====== */
+/* МОДАЛКИ */
 .modal-backdrop {
   position: fixed; inset: 0; background: rgba(0,0,0,0.7);
   display: flex; align-items: flex-end; z-index: 200;
@@ -237,25 +225,19 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
   cursor: pointer; font-size: 18px; line-height: 1;
 }
 
-/* ====== ТАБЛИЦА ПЛАНА ====== */
+/* ТАБЛИЦА ПЛАНА */
 .plan-table-wrap {
   background: var(--panel-light); border-radius: 12px; overflow-x: auto;
   margin-bottom: 8px;
 }
-.plan-table {
-  width: 100%; border-collapse: collapse; font-size: 0.85em;
-  min-width: 320px;
-}
+.plan-table { width: 100%; border-collapse: collapse; font-size: 0.85em; min-width: 320px; }
 .plan-table th {
   background: var(--panel); color: var(--text-dim);
   font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.5px;
   padding: 10px 6px; text-align: left; font-weight: 700;
   border-bottom: 1px solid var(--border);
 }
-.plan-table td {
-  padding: 10px 6px; border-bottom: 1px solid var(--border);
-  color: var(--text);
-}
+.plan-table td { padding: 10px 6px; border-bottom: 1px solid var(--border); color: var(--text); }
 .plan-table tr:last-child td { border-bottom: none; }
 .plan-table .col-num { width: 26px; text-align: center; color: var(--text-dim); }
 .plan-table .col-ex { font-weight: 600; }
@@ -268,7 +250,7 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 .plan-table .mini-btn:hover { color: var(--accent); }
 .plan-table .mini-btn.del:hover { color: var(--danger); }
 
-/* ====== HEATMAP ====== */
+/* HEATMAP */
 .heatmap { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
 .heat-cell {
   aspect-ratio: 1; border-radius: 6px; background: var(--panel-light);
@@ -278,7 +260,7 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 .heat-cell.done { background: var(--success); color: #0a0a12; font-weight: 700; }
 .heat-cell.today { box-shadow: 0 0 0 2px var(--accent) inset; }
 
-/* ====== KPI ====== */
+/* KPI */
 .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
 .kpi-card { background: var(--panel); border-radius: 14px; padding: 14px; }
 .kpi-card .label { font-size: 0.75em; color: var(--text-dim); }
@@ -288,14 +270,14 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 .kpi-card .value.success { color: var(--success); }
 .kpi-card .value.gold { color: var(--gold); }
 
-/* ====== ПРОГРЕСС БАР ====== */
+/* ПРОГРЕСС БАР */
 .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 0.85em; }
 .bar-row .name { width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bar-row .bar-bg { flex: 1; background: var(--panel-light); height: 18px; border-radius: 9px; overflow: hidden; }
 .bar-row .bar-fill { background: var(--accent); height: 100%; border-radius: 9px; transition: width 0.4s; }
 .bar-row .cnt { width: 30px; text-align: right; color: var(--text-dim); }
 
-/* ====== ДОСТИЖЕНИЯ ====== */
+/* ДОСТИЖЕНИЯ */
 .ach {
   background: var(--panel-light); border-radius: 12px; padding: 12px; margin-bottom: 8px;
   display: flex; align-items: center; gap: 12px; border: 1px solid var(--border);
@@ -309,7 +291,7 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 .ach .status { font-size: 0.8em; font-weight: 700; color: var(--text-dim); }
 .ach.unlocked .status { color: var(--success); }
 
-/* ====== ТАЙМЕР ====== */
+/* ТАЙМЕР */
 .timer-bar {
   position: fixed; top: 0; left: 0; right: 0; background: var(--warning); color: #0a0a12;
   padding: 10px; padding-top: max(10px, env(safe-area-inset-top));
@@ -321,7 +303,7 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
   padding: 4px 10px; border-radius: 6px; margin-left: 8px; cursor: pointer; font-weight: 700;
 }
 
-/* ====== TOAST ====== */
+/* TOAST */
 .toast {
   position: fixed; bottom: 100px; left: 50%;
   transform: translateX(-50%) translateY(100px); background: var(--panel-light); color: var(--text);
@@ -331,11 +313,11 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 }
 .toast.show { transform: translateX(-50%) translateY(0); }
 
-/* ====== ПУСТОЕ ====== */
+/* ПУСТОЕ */
 .empty { text-align: center; padding: 40px 20px; color: var(--text-dim); }
 .empty .icon { font-size: 48px; margin-bottom: 12px; }
 
-/* ====== ЭЛЕМЕНТ СПИСКА ====== */
+/* ЭЛЕМЕНТ СПИСКА */
 .plan-item {
   background: var(--panel-light); border-radius: 12px; padding: 12px; margin-bottom: 8px;
   display: flex; justify-content: space-between; align-items: center; cursor: pointer;
@@ -345,23 +327,23 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 .plan-item .day { font-size: 0.8em; color: var(--text-dim); }
 .plan-item .arrow { color: var(--text-dim); font-size: 18px; }
 
-/* ====== ЧИПСЫ ====== */
+/* ЧИПСЫ */
 .chip {
   display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.8em;
   background: var(--panel-light); color: var(--text-dim); margin: 2px; cursor: pointer;
 }
 .chip.active { background: var(--accent); color: white; font-weight: 700; }
 
-/* ====== ИНСТРУКЦИЯ ====== */
+/* ИНСТРУКЦИЯ */
 .instr-box {
   background: var(--panel-light); border-radius: 12px; padding: 14px; margin-top: 10px;
   white-space: pre-line; font-size: 0.9em; line-height: 1.6;
 }
 
-/* ====== ГРАФИК ВЕСА ====== */
+/* ГРАФИК ВЕСА */
 .weight-chart { width: 100%; height: 140px; background: var(--panel); border-radius: 12px; margin-top: 8px; }
 
-/* ====== НАСТРОЙКИ ====== */
+/* НАСТРОЙКИ */
 .setting-row {
   display: flex; align-items: center; justify-content: space-between;
   padding: 14px 0; border-bottom: 1px solid var(--border);
@@ -377,15 +359,7 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 }
 .opt-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
 
-/* Переключатель темы */
-.theme-toggle {
-  display: flex; align-items: center; gap: 8px;
-  background: var(--panel-light); border: none; color: var(--text);
-  padding: 8px 14px; border-radius: 20px; cursor: pointer; font-size: 0.9em;
-  font-weight: 600; font-family: inherit;
-}
-
-/* ====== ВОДА ====== */
+/* ВОДА */
 .water-card {
   background: linear-gradient(135deg, #4a90e2, #6fb1ff);
   color: white; border-radius: 16px; padding: 16px; margin-bottom: 10px;
@@ -399,14 +373,13 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
   cursor: pointer; position: relative; overflow: hidden;
 }
 .water-glass.filled { background: rgba(255,255,255,0.85); }
-.water-glass.filled::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(255,255,255,0.3), transparent); }
 .water-btn-row { display: flex; gap: 8px; }
 .water-btn {
   flex: 1; background: rgba(255,255,255,0.25); border: none; color: white;
   padding: 10px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 1em;
 }
 
-/* ====== ИСТОРИЯ ====== */
+/* ИСТОРИЯ */
 .history-item {
   background: var(--panel-light); border-radius: 12px; padding: 12px; margin-bottom: 8px;
   cursor: pointer;
@@ -415,17 +388,17 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 .history-item .h-summary { font-size: 0.8em; color: var(--text-dim); }
 .history-item .h-note { font-size: 0.8em; color: var(--text-dim); margin-top: 4px; font-style: italic; }
 
-/* ====== АВАТАР В НАСТРОЙКАХ ====== */
-.avatar-editor {
-  display: flex; flex-direction: column; align-items: center; gap: 14px;
-  padding: 14px 0;
-}
+/* АВАТАР В НАСТРОЙКАХ */
+.avatar-editor { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 14px 0; }
 .avatar-preview {
   width: 140px; height: 140px; border-radius: 50%;
   background: linear-gradient(135deg, var(--accent), var(--accent-hover));
   border: 4px solid var(--accent);
-  box-shadow: 0 0 24px rgba(124, 92, 255, 0.5);
+  box-shadow: 0 0 20px rgba(124, 92, 255, 0.45);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
 }
+.avatar-preview svg { width: 100%; height: 100%; }
 .avatar-controls { width: 100%; }
 .avatar-control-row {
   display: flex; align-items: center; justify-content: space-between;
@@ -437,10 +410,6 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
   border: 2px solid var(--border); cursor: pointer;
 }
 .color-dot.active { border-color: var(--accent); transform: scale(1.15); }
-
-/* ====== ЧАСТИЦЫ ====== */
-@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-.float-anim { animation: float 2.5s ease-in-out infinite; }
 </style>
 </head>
 <body>
@@ -453,7 +422,6 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 <div class="toast" id="toast"></div>
 
 <script>
-// ===================== HEADER ICON =====================
 const HEADER_ICON = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
   <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M42 22 h16 a12 12 0 0 1 12 12 v10 H30 V34 a12 12 0 0 1 12-12 z"/>
@@ -467,7 +435,6 @@ const HEADER_ICON = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/sv
   </g>
 </svg>`;
 
-// ===================== ХРАНИЛИЩЕ =====================
 const DB = {
   KEY: 'fitness_tracker_v2',
   load() { try { return JSON.parse(localStorage.getItem(this.KEY)) || this.empty(); } catch { return this.empty(); } },
@@ -477,22 +444,12 @@ const DB = {
       exercises: [], plans: [], log: {}, weights: [], achievements: [],
       goal: 4, nextId: 100, water: {}, waterGoal: 8,
       history: [],
-      settings: {
-        theme: 'dark',      // dark | light
-        font: 'sans',       // sans | serif | mono
-        fontSize: 'normal', // small | normal | large | xlarge
-        gender: 'male',     // male | female
-      },
-      avatar: {
-        hairColor: 0,       // индекс цвета
-        outfitColor: 0,     // индекс цвета
-        size: 1.0,          // множитель (0.8 .. 1.5)
-      },
+      settings: { theme: 'dark', font: 'sans', fontSize: 'normal', gender: 'male' },
+      avatar: { hairColor: 0, outfitColor: 0, size: 1.0 },
     };
   }
 };
 
-// Палитры для аватара
 const HAIR_COLORS = ['#2a1a0a', '#5a3a1a', '#a06a3a', '#c9a26b', '#ffd93d', '#ff6b6b', '#7c5cff', '#3ddc97'];
 const OUTFIT_COLORS = ['#7c5cff', '#3ddc97', '#ff6b6b', '#4a90e2', '#ffb86b', '#ffd93d', '#e83e8c', '#20c997'];
 
@@ -544,7 +501,6 @@ const ACHIEVEMENTS = [
 const DAYS_SHORT = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 const DAYS_FULL = ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
 
-// ===================== УТИЛИТЫ =====================
 function todayStr() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -564,113 +520,135 @@ function vibrate(ms = 40) { if (navigator.vibrate) navigator.vibrate(ms); }
 function fmtDate(s) { const [y,m,d] = s.split('-'); return `${d}.${m}`; }
 function fmtDateFull(s) { const [y,m,d] = s.split('-'); const dt = new Date(s); const wd = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][dt.getDay()]; return `${wd}, ${d}.${m}.${y}`; }
 
-// ===================== АВАТАР =====================
-// Генерирует SVG аватара. Меняется в зависимости от пола, серии, настроек
+// ===================== КРАСИВЫЙ АВАТАР =====================
 function renderAvatarSVG(opts = {}) {
-  const { gender = 'male', streak = 0, hairColor = 0, outfitColor = 0, size = 1.0, skin = '#f5d6b3' } = opts;
+  const { gender = 'male', streak = 0, hairColor = 0, outfitColor = 0, size = 1.0 } = opts;
   const hair = HAIR_COLORS[hairColor % HAIR_COLORS.length];
   const outfit = OUTFIT_COLORS[outfitColor % OUTFIT_COLORS.length];
 
-  // Рост от серии: 0 → 0.7, 7 → 1.0, 30 → 1.3, 100 → 1.55
-  const tier = Math.min(1.55, 0.7 + Math.log(1 + streak) * 0.18);
+  // Плавный рост от серии
+  const tier = Math.min(1.45, 0.85 + Math.log(1 + streak) * 0.14);
   const s = size * tier;
 
-  // Для мужчин: ширина плеч растёт
-  const shoulderW = gender === 'male' ? 30 + tier * 8 : 20 + tier * 3;
-  // Для женщин: талия стройнее (уже)
-  const waistW = gender === 'female' ? 18 - tier * 4 : 24;
-  // Грудь (для женщин) — скромнее с ростом серии
-  const chestW = gender === 'female' ? 26 - tier * 4 : shoulderW;
+  const cx = 50;
+  const headCY = 30;
+  const headR = gender === 'female' ? 11 : 12;
+  const neckY = headCY + headR;
 
-  const headR = gender === 'female' ? 13 : 14;
-  const headCY = 38;
+  // Пропорции
+  const shoulderW = gender === 'male' ? 17 + tier * 4 : 11 + tier * 1.5;
+  const waistW = gender === 'female' ? 8 + tier * 0.6 : 13 + tier * 2;
+  const hipW = gender === 'female' ? 15 + tier * 1.5 : 13 + tier * 2;
+  const bodyTop = neckY + 2;
+  const bodyBottom = 84;
+  const legBottom = 98;
+
+  const skin = gender === 'female' ? '#f8d9bd' : '#f0cfa8';
+  const skinShadow = gender === 'female' ? '#e6bfa0' : '#d9b48d';
+  const lips = gender === 'female' ? '#e05a7a' : '#b97a6a';
+
+  // Руки
+  const armW = gender === 'male' ? 5 + tier * 2.2 : 3.5 + tier * 0.8;
+  const armY = bodyTop + 10;
+  const armLen = 24;
+  const armX = shoulderW + 1;
+
+  // Ноги
+  const legW = gender === 'male' ? 7 + tier * 1.5 : 5 + tier * 0.6;
+  const legGap = gender === 'male' ? 3 : 2;
+  const legX1 = cx - legGap - legW;
+  const legX2 = cx + legGap;
 
   // Волосы
   let hairSVG = '';
   if (gender === 'female') {
     hairSVG = `
-      <ellipse cx="50" cy="${headCY - 2}" rx="${headR + 5}" ry="${headR + 6}" fill="${hair}"/>
-      <ellipse cx="50" cy="${headCY + 2}" rx="${headR - 1}" ry="${headR - 2}" fill="${skin}"/>
-      <path d="M ${50 - headR - 4} ${headCY - 2} Q ${50 - headR - 6} ${headCY + 20} ${50 - headR - 1} ${headCY + 26} Q ${50 - headR + 4} ${headCY + 18} ${50 - headR + 2} ${headCY + 2} Z" fill="${hair}"/>
-      <path d="M ${50 + headR + 4} ${headCY - 2} Q ${50 + headR + 6} ${headCY + 20} ${50 + headR + 1} ${headCY + 26} Q ${50 + headR - 4} ${headCY + 18} ${50 + headR - 2} ${headCY + 2} Z" fill="${hair}"/>
+      <ellipse cx="${cx}" cy="${headCY - 1}" rx="${headR + 5}" ry="${headR + 6}" fill="${hair}"/>
+      <path d="M ${cx - headR - 5} ${headCY} Q ${cx - headR - 9} ${headCY + 28} ${cx - headR - 4} ${headCY + 36} Q ${cx - headR + 2} ${headCY + 30} ${cx - headR + 1} ${headCY + 6} Z" fill="${hair}"/>
+      <path d="M ${cx + headR + 5} ${headCY} Q ${cx + headR + 9} ${headCY + 28} ${cx + headR + 4} ${headCY + 36} Q ${cx + headR - 2} ${headCY + 30} ${cx + headR - 1} ${headCY + 6} Z" fill="${hair}"/>
+      <ellipse cx="${cx}" cy="${headCY + 2}" rx="${headR - 1}" ry="${headR - 2}" fill="${skin}"/>
     `;
   } else {
     hairSVG = `
-      <path d="M ${50 - headR} ${headCY - 4} Q 50 ${headCY - headR - 6} ${50 + headR} ${headCY - 4} Q ${50 + headR - 2} ${headCY - headR + 1} 50 ${headCY - headR + 1} Q ${50 - headR + 2} ${headCY - headR + 1} ${50 - headR} ${headCY - 4} Z" fill="${hair}"/>
-      <ellipse cx="50" cy="${headCY + 2}" rx="${headR - 1}" ry="${headR - 2}" fill="${skin}"/>
+      <path d="M ${cx - headR - 1} ${headCY - 3} Q ${cx} ${headCY - headR - 7} ${cx + headR + 1} ${headCY - 3} Q ${cx + headR - 1} ${headCY - headR + 1} ${cx} ${headCY - headR + 1} Q ${cx - headR + 1} ${headCY - headR + 1} ${cx - headR - 1} ${headCY - 3} Z" fill="${hair}"/>
+      <ellipse cx="${cx}" cy="${headCY + 2}" rx="${headR - 1}" ry="${headR - 2}" fill="${skin}"/>
     `;
   }
 
-  // Тело
-  const bodyTop = headCY + headR + 4;
-  const bodyBottom = 92;
-  const bodyH = bodyBottom - bodyTop;
-
-  // Мужчины: V-образный торс + руки-бицепсы
-  // Женщины: узкая талия, бёдра
-  const path = gender === 'male'
-    ? `M ${50 - shoulderW} ${bodyTop} Q ${50 - shoulderW - 4} ${bodyTop + bodyH * 0.5} ${50 - waistW} ${bodyBottom} L ${50 + waistW} ${bodyBottom} Q ${50 + shoulderW + 4} ${bodyTop + bodyH * 0.5} ${50 + shoulderW} ${bodyTop} Z`
-    : `M ${50 - chestW} ${bodyTop} Q ${50 - chestW - 2} ${bodyTop + bodyH * 0.35} ${50 - waistW} ${bodyTop + bodyH * 0.55} Q ${50 - waistW - 3} ${bodyBottom} ${50 - waistW - 5} ${bodyBottom} L ${50 + waistW + 5} ${bodyBottom} Q ${50 + waistW + 3} ${bodyBottom} ${50 + waistW} ${bodyTop + bodyH * 0.55} Q ${50 + chestW + 2} ${bodyTop + bodyH * 0.35} ${50 + chestW} ${bodyTop} Z`;
-
-  // Руки
-  const armW = gender === 'male' ? 6 + tier * 3 : 4 + tier * 1;
-  const armX = shoulderW - 2;
-  const armsSVG = `
-    <ellipse cx="${50 - armX}" cy="${bodyTop + 14}" rx="${armW}" ry="${14}" fill="${outfit}"/>
-    <ellipse cx="${50 + armX}" cy="${bodyTop + 14}" rx="${armW}" ry="${14}" fill="${outfit}"/>
-    <circle cx="${50 - armX}" cy="${bodyTop + 26}" r="${armW * 0.6}" fill="${skin}"/>
-    <circle cx="${50 + armX}" cy="${bodyTop + 26}" r="${armW * 0.6}" fill="${skin}"/>
-  `;
-
-  // Лицо
-  const eyesY = headCY + 1;
-  const eyeOffset = gender === 'female' ? 4.5 : 5;
+  // Глаза и рот
+  const eyeY = headCY + 1;
+  const eyeOff = 4;
   const eyesSVG = `
-    <circle cx="${50 - eyeOffset}" cy="${eyesY}" r="1.4" fill="#1e1e2e"/>
-    <circle cx="${50 + eyeOffset}" cy="${eyesY}" r="1.4" fill="#1e1e2e"/>
-    <path d="M ${50 - 5} ${eyesY + 5} Q 50 ${eyesY + 7.5} ${50 + 5} ${eyesY + 5}" stroke="#1e1e2e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <circle cx="${cx - eyeOff}" cy="${eyeY}" r="1.5" fill="#1e1e2e"/>
+    <circle cx="${cx + eyeOff}" cy="${eyeY}" r="1.5" fill="#1e1e2e"/>
+    <circle cx="${cx - eyeOff + 0.5}" cy="${eyeY - 0.5}" r="0.5" fill="white"/>
+    <circle cx="${cx + eyeOff + 0.5}" cy="${eyeY - 0.5}" r="0.5" fill="white"/>
+    <path d="M ${cx - 4} ${eyeY + 6} Q ${cx} ${eyeY + 8} ${cx + 4} ${eyeY + 6}" stroke="${lips}" stroke-width="1.4" fill="none" stroke-linecap="round"/>
   `;
-  // Ресницы для девушек
   const lashesSVG = gender === 'female' ? `
-    <path d="M ${50 - eyeOffset - 2} ${eyesY - 1} L ${50 - eyeOffset - 3} ${eyesY - 3}" stroke="#1e1e2e" stroke-width="1" stroke-linecap="round"/>
-    <path d="M ${50 + eyeOffset + 2} ${eyesY - 1} L ${50 + eyeOffset + 3} ${eyesY - 3}" stroke="#1e1e2e" stroke-width="1" stroke-linecap="round"/>
+    <path d="M ${cx - eyeOff - 2.5} ${eyeY - 1.5} L ${cx - eyeOff - 3.5} ${eyeY - 3.5}" stroke="#1e1e2e" stroke-width="1" stroke-linecap="round"/>
+    <path d="M ${cx + eyeOff + 2.5} ${eyeY - 1.5} L ${cx + eyeOff + 3.5} ${eyeY - 3.5}" stroke="#1e1e2e" stroke-width="1" stroke-linecap="round"/>
+  ` : '';
+  const blushSVG = gender === 'female' ? `
+    <circle cx="${cx - 7}" cy="${eyeY + 4}" r="2.2" fill="#ff9aa8" opacity="0.55"/>
+    <circle cx="${cx + 7}" cy="${eyeY + 4}" r="2.2" fill="#ff9aa8" opacity="0.55"/>
   ` : '';
 
-  // Одежда (нижняя часть)
-  const shortsY = bodyBottom - 4;
-  const shortsH = 10;
-  const shortsSVG = `
-    <rect x="${50 - waistW - (gender === 'male' ? 2 : 5)}" y="${shortsY}" width="${(waistW + (gender === 'male' ? 2 : 5)) * 2}" height="${shortsH}" rx="4" fill="${outfit}" opacity="0.85"/>
-  `;
+  // Туловище
+  const bodyPath = gender === 'male'
+    ? `M ${cx - shoulderW} ${bodyTop}
+       Q ${cx - shoulderW - 2} ${bodyTop + 14} ${cx - waistW} ${bodyBottom}
+       L ${cx + waistW} ${bodyBottom}
+       Q ${cx + shoulderW + 2} ${bodyTop + 14} ${cx + shoulderW} ${bodyTop}
+       Q ${cx} ${bodyTop - 4} ${cx - shoulderW} ${bodyTop} Z`
+    : `M ${cx - shoulderW} ${bodyTop}
+       Q ${cx - shoulderW - 1} ${bodyTop + 10} ${cx - waistW} ${bodyTop + 24}
+       Q ${cx - waistW - 2} ${bodyBottom - 8} ${cx - hipW} ${bodyBottom}
+       L ${cx + hipW} ${bodyBottom}
+       Q ${cx + waistW + 2} ${bodyBottom - 8} ${cx + waistW} ${bodyTop + 24}
+       Q ${cx + shoulderW + 1} ${bodyTop + 10} ${cx + shoulderW} ${bodyTop}
+       Q ${cx} ${bodyTop - 4} ${cx - shoulderW} ${bodyTop} Z`;
 
-  // Ноги
-  const legY = bodyBottom + shortsH - 2;
-  const legH = 14;
-  const legW = gender === 'male' ? 8 : 6;
-  const legsSVG = `
-    <rect x="${50 - legW - 4}" y="${legY}" width="${legW}" height="${legH}" rx="3" fill="${skin}"/>
-    <rect x="${50 + 4}" y="${legY}" width="${legW}" height="${legH}" rx="3" fill="${skin}"/>
-  `;
+  const neck = `<rect x="${cx - 3.5}" y="${neckY - 2}" width="7" height="6" rx="2" fill="${skinShadow}"/>`;
 
-  // Кроссовки
-  const shoesY = legY + legH - 2;
-  const shoesSVG = `
-    <rect x="${50 - legW - 6}" y="${shoesY}" width="${legW + 3}" height="6" rx="3" fill="${outfit}"/>
-    <rect x="${50 + 3}" y="${shoesY}" width="${legW + 3}" height="6" rx="3" fill="${outfit}"/>
-  `;
+  const shortsPath = gender === 'male'
+    ? `<path d="M ${cx - waistW - 1} ${bodyBottom - 12} L ${cx + waistW + 1} ${bodyBottom - 12} L ${cx + waistW + 2} ${bodyBottom} L ${cx + 3} ${bodyBottom} L ${cx} ${bodyBottom - 5} L ${cx - 3} ${bodyBottom} L ${cx - waistW - 2} ${bodyBottom} Z" fill="${outfit}"/>`
+    : `<path d="M ${cx - waistW - 1} ${bodyBottom - 14} L ${cx + waistW + 1} ${bodyBottom - 14} L ${cx + hipW + 1} ${bodyBottom} L ${cx + 3} ${bodyBottom} L ${cx} ${bodyBottom - 6} L ${cx - 3} ${bodyBottom} L ${cx - hipW - 1} ${bodyBottom} Z" fill="${outfit}"/>`;
+
+  const topSVG = gender === 'female' ? `
+    <path d="M ${cx - shoulderW} ${bodyTop}
+             Q ${cx} ${bodyTop - 4} ${cx + shoulderW} ${bodyTop}
+             L ${cx + waistW + 2} ${bodyTop + 16}
+             Q ${cx} ${bodyTop + 19} ${cx - waistW - 2} ${bodyTop + 16} Z" fill="${outfit}" opacity="0.92"/>
+  ` : '';
+
+  const highlightSVG = gender === 'male' ? `
+    <ellipse cx="${cx - shoulderW + 5}" cy="${bodyTop + 6}" rx="4" ry="6" fill="${skin}" opacity="0.6"/>
+    <ellipse cx="${cx + shoulderW - 5}" cy="${bodyTop + 6}" rx="4" ry="6" fill="${skin}" opacity="0.6"/>
+  ` : '';
 
   return `
-    <svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
-      <g transform="translate(50 55) scale(${s}) translate(-50 -55)">
-        ${legsSVG}
-        ${shoesSVG}
-        ${armsSVG}
-        <path d="${path}" fill="${skin}"/>
-        ${shortsSVG}
+    <svg viewBox="0 0 100 108" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(50 54) scale(${s}) translate(-50 -54)">
+        <rect x="${legX1}" y="${bodyBottom - 2}" width="${legW}" height="${legBottom - bodyBottom}" rx="${legW/2}" fill="${skin}"/>
+        <rect x="${legX2}" y="${bodyBottom - 2}" width="${legW}" height="${legBottom - bodyBottom}" rx="${legW/2}" fill="${skin}"/>
+        <rect x="${legX1 - 2}" y="${legBottom - 4}" width="${legW + 3}" height="6" rx="3" fill="${outfit}"/>
+        <rect x="${legX2 - 1}" y="${legBottom - 4}" width="${legW + 3}" height="6" rx="3" fill="${outfit}"/>
+        <ellipse cx="${cx - armX}" cy="${armY + armLen/2}" rx="${armW}" ry="${armLen/2}" fill="${skin}"/>
+        <ellipse cx="${cx + armX}" cy="${armY + armLen/2}" rx="${armW}" ry="${armLen/2}" fill="${skin}"/>
+        <circle cx="${cx - armX}" cy="${armY + armLen}" r="${armW * 0.9}" fill="${skin}"/>
+        <circle cx="${cx + armX}" cy="${armY + armLen}" r="${armW * 0.9}" fill="${skin}"/>
+        <path d="${bodyPath}" fill="${skin}"/>
+        ${highlightSVG}
+        ${topSVG}
+        ${shortsPath}
+        ${neck}
         ${hairSVG}
+        <circle cx="${cx - headR + 0.5}" cy="${headCY + 2}" r="1.6" fill="${skinShadow}"/>
+        <circle cx="${cx + headR - 0.5}" cy="${headCY + 2}" r="1.6" fill="${skinShadow}"/>
         ${eyesSVG}
         ${lashesSVG}
-        ${gender === 'female' ? `<circle cx="${50 - chestW + 3}" cy="${bodyTop + 12}" r="3" fill="${outfit}" opacity="0.4"/><circle cx="${50 + chestW - 3}" cy="${bodyTop + 12}" r="3" fill="${outfit}" opacity="0.4"/>` : ''}
+        ${blushSVG}
       </g>
     </svg>
   `;
@@ -685,16 +663,12 @@ const App = {
     exFilter: 'Все',
     exSearch: '',
     modal: null,
-    quickMenuOpen: false,
     timer: { active: false, remaining: 0, interval: null },
-    progExId: null, // для графика прогресса по упражнению
   },
   data: null,
 
   init() {
     this.data = DB.load();
-
-    // Миграция со старой версии (v1)
     if (!this.data.settings) {
       const old = localStorage.getItem('fitness_tracker_v1');
       if (old) {
@@ -709,7 +683,6 @@ const App = {
         } catch(e) {}
       }
     }
-
     if (this.data.exercises.length === 0) {
       this.data.exercises = SEED.map((ex, i) => ({
         id: i + 1, name: ex.name, group: ex.group,
@@ -718,7 +691,6 @@ const App = {
       this.data.nextId = Math.max(this.data.nextId, SEED.length + 1);
       DB.save(this.data);
     }
-
     this.applySettings();
     this.setupPWA();
     this.render();
@@ -735,18 +707,12 @@ const App = {
   setupPWA() {
     try {
       const manifest = {
-        name: "Fitness Tracker",
-        short_name: "Fitness",
-        start_url: location.pathname,
-        display: "standalone",
-        orientation: "portrait",
-        background_color: "#1e1e2e",
-        theme_color: "#7c5cff",
+        name: "Fitness Tracker", short_name: "Fitness",
+        start_url: location.pathname, display: "standalone", orientation: "portrait",
+        background_color: "#1e1e2e", theme_color: "#7c5cff",
         icons: [{
           src: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#7c5cff"/><g transform="translate(256 256) scale(5) translate(-50 -50)" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M42 22 h16 a12 12 0 0 1 12 12 v10 H30 V34 a12 12 0 0 1 12-12 z"/><path d="M30 44 H70"/><line x1="42" y1="18" x2="42" y2="24"/><line x1="58" y1="18" x2="58" y2="24"/><line x1="38" y1="56" x2="58" y2="56"/><line x1="38" y1="64" x2="50" y2="64"/><line x1="38" y1="72" x2="46" y2="72"/><path d="M60 70 l14-14 a4 4 0 0 1 6 6 l-14 14 -8 2 z"/></g></svg>`),
-          sizes: "512x512",
-          type: "image/svg+xml",
-          purpose: "any maskable"
+          sizes: "512x512", type: "image/svg+xml", purpose: "any maskable"
         }]
       };
       const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
@@ -774,8 +740,7 @@ const App = {
           <div class="streak ${streakCls}" onclick="App.showStreakInfo()">🔥 ${streak}</div>
           <div class="avatar-wrap" onclick="App.openAvatarEditor()">
             <div class="avatar-svg">${renderAvatarSVG({
-              gender,
-              streak,
+              gender, streak,
               hairColor: this.data.avatar.hairColor,
               outfitColor: this.data.avatar.outfitColor,
               size: this.data.avatar.size,
@@ -831,7 +796,6 @@ const App = {
       <span class="icon">${icon}</span><span>${label}</span></button>`;
   },
 
-  // ===================== БЫСТРОЕ МЕНЮ =====================
   toggleQuickMenu() {
     const qm = document.getElementById('quickMenu');
     if (qm) qm.classList.toggle('open');
@@ -845,7 +809,6 @@ const App = {
     else if (action === 'history') { this.state.modal = { type: 'history' }; this.render(); }
   },
 
-  // ===================== ДНИ =====================
   renderDays() {
     const t = todayIdx();
     return DAYS_SHORT.map((n, i) => {
@@ -860,7 +823,6 @@ const App = {
   setDay(i) { this.state.dayIdx = i; this.state.currentPlanId = null; this.render(); },
   daysHtml() { return `<div class="days">${this.renderDays()}</div>`; },
 
-  // ===================== ТРЕНИРОВКА =====================
   renderWorkout() {
     const plans = this.data.plans.filter(p => p.day === this.state.dayIdx);
     if (plans.length === 0) {
@@ -918,7 +880,6 @@ const App = {
       </div>`;
   },
 
-  // Вода
   renderWaterCard() {
     const t = todayStr();
     const cur = this.data.water[t] || 0;
@@ -960,7 +921,6 @@ const App = {
     if (idx >= 0) log.exercises.splice(idx, 1);
     else {
       log.exercises.push(exId);
-      // АВТОСТАРТ ТАЙМЕРА
       const plan = this.data.plans.find(p => p.id === planId);
       const pe = plan?.exercises.find(p => p.exId === exId);
       if (pe && pe.rest > 0) this.startTimer(pe.rest);
@@ -972,7 +932,6 @@ const App = {
     const t = todayStr();
     if (!this.data.log[t]) this.data.log[t] = { exercises: [], completed: false, note: '' };
     this.data.log[t].completed = !this.data.log[t].completed;
-    // Сохраняем в историю при завершении
     if (this.data.log[t].completed) {
       const log = this.data.log[t];
       const planId = this.state.currentPlanId;
@@ -1000,7 +959,6 @@ const App = {
     this.save();
   },
 
-  // ===================== ПЛАНЫ =====================
   renderPlans() {
     const day = this.state.dayIdx;
     const plans = this.data.plans.filter(p => p.day === day);
@@ -1022,10 +980,7 @@ const App = {
         <button class="btn" onclick="App.newPlan()">➕ Новый план</button>
       </div>`;
   },
-  newPlan() {
-    this.state.modal = { type: 'newPlan' };
-    this.render();
-  },
+  newPlan() { this.state.modal = { type: 'newPlan' }; this.render(); },
   openPlanEditor(planId) { this.state.modal = { type:'planEditor', planId }; this.render(); },
   deletePlan(planId) {
     this.data.plans = this.data.plans.filter(p => p.id !== planId);
@@ -1039,7 +994,6 @@ const App = {
     this.render();
   },
 
-  // ===================== НАСТРОЙКИ =====================
   renderSettings() {
     const s = this.data.settings || { theme:'dark', font:'sans', fontSize:'normal', gender:'male' };
     return `
@@ -1135,22 +1089,10 @@ const App = {
     this.save();
     this.render();
   },
-  editGoal() {
-    this.state.modal = { type: 'editGoal', value: this.data.goal };
-    this.render();
-  },
-  editWaterGoal() {
-    this.state.modal = { type: 'editWaterGoal', value: this.data.waterGoal || 8 };
-    this.render();
-  },
+  editGoal() { this.state.modal = { type: 'editGoal', value: this.data.goal }; this.render(); },
+  editWaterGoal() { this.state.modal = { type: 'editWaterGoal', value: this.data.waterGoal || 8 }; this.render(); },
+  openAvatarEditor() { this.state.modal = { type: 'avatarEditor' }; this.render(); },
 
-  // ===================== РЕДАКТОР АВАТАРА =====================
-  openAvatarEditor() {
-    this.state.modal = { type: 'avatarEditor' };
-    this.render();
-  },
-
-  // ===================== СТАТИСТИКА =====================
   renderStats() {
     const total = Object.values(this.data.log).filter(l => l.completed).length;
     const streak = this.getStreak();
@@ -1254,14 +1196,8 @@ const App = {
     this.state.modal = { type: 'addWeight', value: cur };
     this.render();
   },
+  openProgress(exId) { this.state.modal = { type: 'progress', exId }; this.render(); },
 
-  // ===================== ГРАФИК ПО УПРАЖНЕНИЮ =====================
-  openProgress(exId) {
-    this.state.modal = { type: 'progress', exId };
-    this.render();
-  },
-
-  // ===================== ЭКСПОРТ / ИМПОРТ =====================
   exportData() {
     const data = JSON.stringify(this.data, null, 2);
     const blob = new Blob([data], { type: 'application/json' });
@@ -1300,7 +1236,6 @@ const App = {
     location.reload();
   },
 
-  // ===================== ДОСТИЖЕНИЯ =====================
   checkAchievements() {
     const total = Object.values(this.data.log).filter(l => l.completed).length;
     const streak = this.getStreak();
@@ -1338,7 +1273,6 @@ const App = {
     this.render();
   },
 
-  // ===================== МОДАЛКИ =====================
   renderModal() {
     const m = this.state.modal;
     if (!m) return;
@@ -1533,7 +1467,6 @@ const App = {
     }
     else if (m.type === 'progress') {
       const ex = this.data.exercises.find(e => e.id === m.exId);
-      // Собираем все дни, где упражнение выполнялось
       const days = [];
       Object.entries(this.data.log).forEach(([d, log]) => {
         if ((log.exercises || []).includes(m.exId)) days.push(d);
@@ -1558,7 +1491,6 @@ const App = {
       <button class="close" onclick="App.closeModal()">✕</button>${body}</div>`;
     backdrop.onclick = () => this.closeModal();
     document.body.appendChild(backdrop);
-    // Автофокус на первое поле ввода
     setTimeout(() => {
       const inp = backdrop.querySelector('input[type="text"]');
       if (inp) inp.focus();
@@ -1661,13 +1593,11 @@ const App = {
   setAvatar(key, val) {
     this.data.avatar[key] = val;
     this.save();
-    // Закрываем и открываем заново для обновления
     this.closeModal();
     this.state.modal = { type: 'avatarEditor' };
     this.render();
   },
 
-  // ===================== ТАЙМЕР =====================
   startTimer(sec) {
     if (!sec || sec <= 0) return;
     this.state.timer.remaining = sec;
