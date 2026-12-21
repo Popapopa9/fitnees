@@ -12,7 +12,6 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237c5cff'/%3E%3Cg transform='translate(50 50) scale(1.35) translate(-50 -50)' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M42 22 h16 a12 12 0 0 1 12 12 v10 H30 V34 a12 12 0 0 1 12-12 z'/%3E%3Cpath d='M30 44 H70'/%3E%3Cline x1='42' y1='18' x2='42' y2='24'/%3E%3Cline x1='58' y1='18' x2='58' y2='24'/%3E%3Cline x1='38' y1='56' x2='58' y2='56'/%3E%3Cline x1='38' y1='64' x2='50' y2='64'/%3E%3Cline x1='38' y1='72' x2='46' y2='72'/%3E%3Cpath d='M60 70 l14-14 a4 4 0 0 1 6 6 l-14 14 -8 2 z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%237c5cff'/%3E%3Cg transform='translate(90 90) scale(2.4) translate(-50 -50)' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M42 22 h16 a12 12 0 0 1 12 12 v10 H30 V34 a12 12 0 0 1 12-12 z'/%3E%3Cpath d='M30 44 H70'/%3E%3Cline x1='42' y1='18' x2='42' y2='24'/%3E%3Cline x1='58' y1='18' x2='58' y2='24'/%3E%3Cline x1='38' y1='56' x2='58' y2='56'/%3E%3Cline x1='38' y1='64' x2='50' y2='64'/%3E%3Cline x1='38' y1='72' x2='46' y2='72'/%3E%3Cpath d='M60 70 l14-14 a4 4 0 0 1 6 6 l-14 14 -8 2 z'/%3E%3C/g%3E%3C/svg%3E">
 
-<!-- Google Fonts (подгружаются один раз, дальше кэшируются) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Lora:wght@400;600;700&family=Merriweather:wght@400;700&family=Pacifico&family=Caveat:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -21,25 +20,31 @@
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
 :root {
-  --bg:#1e1e2e; --panel:#2a2a3d; --panel-light:#35354d; --accent:#7c5cff;
-  --accent-hover:#9d7fff; --success:#3ddc97; --warning:#ffb86b; --danger:#ff6b6b;
+  --bg:#1e1e2e; --panel:#2a2a3d; --panel-light:#35354d;
+  --accent:#7c5cff; --accent-hover:#9d7fff;
+  --success:#3ddc97; --warning:#ffb86b; --danger:#ff6b6b;
   --text:#e8e8f0; --text-dim:#a0a0b8; --border:#40405a; --gold:#ffd93d;
   --font-size: 14px;
 }
-
 body.light {
-  --bg:#f4f5fb; --panel:#ffffff; --panel-light:#eef0fa; --accent:#6c4dff;
-  --accent-hover:#8a6fff; --success:#2bb673; --warning:#e89a3c; --danger:#e05a5a;
+  --bg:#f4f5fb; --panel:#ffffff; --panel-light:#eef0fa;
+  --success:#2bb673; --warning:#e89a3c; --danger:#e05a5a;
   --text:#1e1e2e; --text-dim:#6a6a8a; --border:#dcdef0; --gold:#e0b830;
 }
 
-/* Размеры шрифта */
+/* АКЦЕНТНЫЕ ЦВЕТА */
+body.accent-purple { --accent:#7c5cff; --accent-hover:#9d7fff; }
+body.accent-blue   { --accent:#4a90e2; --accent-hover:#6fb1ff; }
+body.accent-green  { --accent:#2bb673; --accent-hover:#3ddc97; }
+body.accent-orange { --accent:#e89a3c; --accent-hover:#ffb86b; }
+body.accent-pink   { --accent:#e83e8c; --accent-hover:#ff6bb0; }
+body.accent-teal   { --accent:#20c997; --accent-hover:#3ddcb0; }
+
 body.font-small  { --font-size: 13px; }
 body.font-normal { --font-size: 15px; }
 body.font-large  { --font-size: 17px; }
 body.font-xlarge { --font-size: 19px; }
 
-/* ===== 8 ШРИФТОВ ===== */
 body.font-inter    { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
 body.font-roboto   { font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 body.font-opensans { font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
@@ -56,10 +61,8 @@ html, body {
   overscroll-behavior: none; height: 100%; overflow: hidden;
   transition: background 0.25s, color 0.25s;
 }
-
 #app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; max-width: 600px; margin: 0 auto; }
 
-/* ШАПКА */
 .header {
   padding: 12px 16px 8px; display: flex; justify-content: space-between; align-items: center;
   padding-top: max(12px, env(safe-area-inset-top)); gap: 10px;
@@ -75,23 +78,20 @@ html, body {
 }
 .streak.big { color: var(--success); }
 
-/* АВАТАР */
 .avatar-wrap { position: relative; cursor: pointer; flex-shrink: 0; }
 .avatar-svg {
   width: 46px; height: 46px; border-radius: 50%;
   background: linear-gradient(135deg, var(--accent), var(--accent-hover));
   border: 2px solid var(--accent);
-  box-shadow: 0 0 10px rgba(124, 92, 255, 0.35);
   transition: transform 0.25s;
   display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
 .avatar-svg:hover { transform: scale(1.06); }
 .avatar-svg svg { width: 100%; height: 100%; }
 
-/* КОНТЕНТ */
 .content { flex: 1; overflow-y: auto; padding: 0 12px 95px; -webkit-overflow-scrolling: touch; }
 
-/* ===== НИЖНЯЯ НАВИГАЦИЯ — БЕЗ ПУЗЫРЯ ===== */
+/* ===== НИЖНЯЯ ПАНЕЛЬ — БЕЗ ПУЗЫРЯ ===== */
 .nav {
   position: fixed; bottom: 0; left: 0; right: 0;
   background: var(--panel);
@@ -99,12 +99,19 @@ html, body {
   padding: 6px 4px max(6px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--border);
   z-index: 100; max-width: 600px; margin: 0 auto;
+  -webkit-tap-highlight-color: transparent;
 }
 .nav > button {
-  flex: 1; background: transparent; border: none; color: var(--text-dim);
-  font-size: 0.7em; padding: 6px 2px; cursor: pointer;
+  flex: 1; background: transparent !important; border: none !important;
+  color: var(--text-dim); font-size: 0.7em; padding: 6px 2px;
+  cursor: pointer; font-family: inherit;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   min-width: 0; height: 56px;
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  box-shadow: none !important;
 }
 .nav > button .icon { font-size: 22px; line-height: 1; }
 .nav > button.active { color: var(--accent); font-weight: 700; }
@@ -112,18 +119,30 @@ html, body {
 .nav-plus-wrap {
   flex: 0 0 auto; width: 56px;
   display: flex; align-items: center; justify-content: center;
+  background: transparent;
 }
+
+/* Кнопка + сделана как DIV, чтобы Android не рисовал ripple/пузырь */
 .nav-plus {
   width: 44px; height: 44px; border-radius: 50%;
   background: var(--accent);
-  border: none; color: #fff;
+  color: #fff;
   font-size: 26px; font-weight: 400; line-height: 1;
   display: flex; align-items: center; justify-content: center;
   padding-bottom: 3px;
   cursor: pointer;
-  box-shadow: none;
+  user-select: none; -webkit-user-select: none;
   transition: background 0.15s, transform 0.1s;
+  box-shadow: none !important;
+  outline: none !important;
+  border: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  position: relative;
+  overflow: hidden;
 }
+.nav-plus::after, .nav-plus::before { display: none !important; }
 .nav-plus:active { transform: scale(0.92); background: var(--accent-hover); }
 
 /* Быстрое меню */
@@ -146,27 +165,26 @@ html, body {
   padding: 14px 16px; border-radius: 14px; margin-bottom: 8px;
   width: 100%; cursor: pointer; font-size: 1em; text-align: left;
   font-family: inherit; transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
 }
 .quick-action:active { background: var(--accent); color: #fff; }
 .quick-action .qa-icon { font-size: 24px; }
 .quick-action .qa-text { flex: 1; font-weight: 600; }
 
-/* ДНИ */
 .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 8px 0 12px; }
 .day {
   background: var(--panel); border: none; color: var(--text-dim); padding: 8px 2px;
   border-radius: 10px; font-size: 0.7em; cursor: pointer; font-family: inherit;
   display: flex; flex-direction: column; align-items: center; gap: 2px;
+  -webkit-tap-highlight-color: transparent;
 }
 .day .dnum { font-size: 0.85em; opacity: 0.7; }
 .day.active { background: var(--accent); color: #fff; font-weight: 700; }
 .day.today { box-shadow: 0 0 0 2px var(--success) inset; }
 
-/* КАРТОЧКИ */
 .card { background: var(--panel); border-radius: 16px; padding: 16px; margin-bottom: 10px; }
 .card h2 { font-size: 1.05em; font-weight: 700; margin-bottom: 12px; }
 
-/* УПРАЖНЕНИЯ */
 .ex-row {
   background: var(--panel-light); border-radius: 12px; padding: 10px; margin-bottom: 8px;
   display: flex; align-items: center; gap: 8px;
@@ -177,7 +195,10 @@ html, body {
   background: var(--panel); cursor: pointer; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
   font-size: 16px; color: transparent;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s;
 }
+.checkbox:active { transform: scale(0.9); }
 .checkbox.checked { background: var(--success); border-color: var(--success); color: #0a0a12; }
 .ex-info { flex: 1; min-width: 0; cursor: pointer; }
 .ex-name { font-weight: 700; font-size: 0.95em; margin-bottom: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -186,14 +207,15 @@ html, body {
   background: var(--accent); color: #fff; border: none; padding: 8px 10px;
   border-radius: 8px; font-size: 0.85em; font-weight: 700; cursor: pointer; flex-shrink: 0;
   font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 .ex-btn.timer { background: var(--panel); color: var(--warning); }
 
-/* КНОПКИ */
 .btn {
   background: var(--accent); color: #fff; border: none; padding: 12px 20px;
   border-radius: 12px; font-size: 0.95em; font-weight: 700; cursor: pointer;
   width: 100%; margin-top: 8px; font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 .btn.success { background: var(--success); color: #0a0a12; }
 .btn.danger { background: var(--danger); }
@@ -203,7 +225,6 @@ html, body {
 .btn-row { display: flex; gap: 8px; margin-top: 8px; }
 .btn-row .btn { margin-top: 0; }
 
-/* ФОРМЫ */
 input, select, textarea {
   background: var(--panel-light); color: var(--text); border: 1px solid var(--border);
   border-radius: 10px; padding: 10px 12px; font-size: 0.95em; width: 100%; margin-top: 4px;
@@ -213,31 +234,26 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12px; }
 .input-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
-/* МОДАЛКИ */
 .modal-backdrop {
   position: fixed; inset: 0; background: rgba(0,0,0,0.7);
   display: flex; align-items: flex-end; z-index: 200;
-  animation: fadeIn 0.2s;
 }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 .modal {
   background: var(--panel); border-radius: 22px 22px 0 0; padding: 20px;
   padding-bottom: max(20px, env(safe-area-inset-bottom));
   width: 100%; max-width: 600px; margin: 0 auto;
   max-height: 88vh; overflow-y: auto; position: relative;
-  animation: slideUp 0.25s ease;
 }
-.modal.no-anim { animation: none !important; }
 .modal h3 { font-size: 1.1em; margin-bottom: 14px; padding-right: 40px; }
 .modal .close {
   position: absolute; top: 14px; right: 16px; background: var(--panel-light);
   border: none; color: var(--text); width: 32px; height: 32px; border-radius: 50%;
   cursor: pointer; font-size: 18px; line-height: 1;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* ТАБЛИЦА ПЛАНА */
 .plan-table-wrap { background: var(--panel-light); border-radius: 12px; overflow-x: auto; margin-bottom: 8px; }
-.plan-table { width: 100%; border-collapse: collapse; font-size: 0.85em; min-width: 320px; }
+.plan-table { width: 100%; border-collapse: collapse; font-size: 0.85em; min-width: 340px; }
 .plan-table th {
   background: var(--panel); color: var(--text-dim);
   font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.5px;
@@ -246,18 +262,18 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 }
 .plan-table td { padding: 10px 6px; border-bottom: 1px solid var(--border); color: var(--text); }
 .plan-table tr:last-child td { border-bottom: none; }
-.plan-table .col-num { width: 26px; text-align: center; color: var(--text-dim); }
+.plan-table .col-num { width: 24px; text-align: center; color: var(--text-dim); }
 .plan-table .col-ex { font-weight: 600; }
-.plan-table .col-sets, .plan-table .col-reps, .plan-table .col-rest { text-align: center; width: 70px; }
-.plan-table .col-actions { width: 70px; text-align: right; }
+.plan-table .col-sets, .plan-table .col-reps, .plan-table .col-rest { text-align: center; width: 56px; }
+.plan-table .col-actions { width: 88px; text-align: right; white-space: nowrap; }
 .plan-table .mini-btn {
   background: transparent; border: none; color: var(--text-dim);
   cursor: pointer; font-size: 14px; padding: 4px;
+  -webkit-tap-highlight-color: transparent;
 }
 .plan-table .mini-btn:hover { color: var(--accent); }
 .plan-table .mini-btn.del:hover { color: var(--danger); }
 
-/* HEATMAP */
 .heatmap { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
 .heat-cell {
   aspect-ratio: 1; border-radius: 6px; background: var(--panel-light);
@@ -267,7 +283,6 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 .heat-cell.done { background: var(--success); color: #0a0a12; font-weight: 700; }
 .heat-cell.today { box-shadow: 0 0 0 2px var(--accent) inset; }
 
-/* KPI */
 .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
 .kpi-card { background: var(--panel); border-radius: 14px; padding: 14px; }
 .kpi-card .label { font-size: 0.75em; color: var(--text-dim); }
@@ -277,14 +292,12 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 .kpi-card .value.success { color: var(--success); }
 .kpi-card .value.gold { color: var(--gold); }
 
-/* ПРОГРЕСС БАР */
 .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 0.85em; }
 .bar-row .name { width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bar-row .bar-bg { flex: 1; background: var(--panel-light); height: 18px; border-radius: 9px; overflow: hidden; }
 .bar-row .bar-fill { background: var(--accent); height: 100%; border-radius: 9px; transition: width 0.4s; }
 .bar-row .cnt { width: 30px; text-align: right; color: var(--text-dim); }
 
-/* ДОСТИЖЕНИЯ */
 .ach {
   background: var(--panel-light); border-radius: 12px; padding: 12px; margin-bottom: 8px;
   display: flex; align-items: center; gap: 12px; border: 1px solid var(--border);
@@ -298,7 +311,6 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 .ach .status { font-size: 0.8em; font-weight: 700; color: var(--text-dim); }
 .ach.unlocked .status { color: var(--success); }
 
-/* ТАЙМЕР */
 .timer-bar {
   position: fixed; top: 0; left: 0; right: 0; background: var(--warning); color: #0a0a12;
   padding: 10px; padding-top: max(10px, env(safe-area-inset-top));
@@ -310,51 +322,49 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
   padding: 4px 10px; border-radius: 6px; margin-left: 8px; cursor: pointer; font-weight: 700;
 }
 
-/* TOAST */
+/* ===== TOAST СВЕРХУ ===== */
 .toast {
-  position: fixed; bottom: 105px; left: 50%;
-  transform: translateX(-50%) translateY(100px);
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%) translateY(-120px);
   background: var(--panel-light); color: var(--text);
   padding: 12px 20px; border-radius: 12px; font-size: 0.9em; font-weight: 600;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.5); z-index: 300; transition: transform 0.3s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5); z-index: 500; transition: transform 0.3s;
   border: 1px solid var(--border); white-space: pre-line; text-align: center; max-width: 90%;
+  pointer-events: none;
 }
 .toast.show { transform: translateX(-50%) translateY(0); }
 
-/* ПУСТОЕ */
 .empty { text-align: center; padding: 40px 20px; color: var(--text-dim); }
 .empty .icon { font-size: 48px; margin-bottom: 12px; }
 
-/* ЭЛЕМЕНТ СПИСКА */
 .plan-item {
   background: var(--panel-light); border-radius: 12px; padding: 12px; margin-bottom: 8px;
   display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 .plan-item .info { flex: 1; }
 .plan-item .name { font-weight: 700; font-size: 1em; }
 .plan-item .day { font-size: 0.8em; color: var(--text-dim); }
 .plan-item .arrow { color: var(--text-dim); font-size: 18px; }
 
-/* ЧИПСЫ */
 .chip {
   display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.8em;
   background: var(--panel-light); color: var(--text-dim); margin: 2px; cursor: pointer;
 }
 .chip.active { background: var(--accent); color: #fff; font-weight: 700; }
 
-/* ИНСТРУКЦИЯ */
 .instr-box {
   background: var(--panel-light); border-radius: 12px; padding: 14px; margin-top: 10px;
   white-space: pre-line; font-size: 0.9em; line-height: 1.6;
 }
 
-/* ГРАФИК ВЕСА */
 .weight-chart { width: 100%; height: 140px; background: var(--panel); border-radius: 12px; margin-top: 8px; }
 
-/* НАСТРОЙКИ */
 .setting-row {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 14px 0; border-bottom: 1px solid var(--border);
+  padding: 14px 0; border-bottom: 1px solid var(--border); gap: 10px;
 }
 .setting-row:last-child { border-bottom: none; }
 .setting-label { font-weight: 600; }
@@ -364,10 +374,10 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
   background: var(--panel-light); border: 1.5px solid var(--border); color: var(--text);
   padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.85em; font-weight: 600;
   font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 .opt-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-/* ВОДА */
 .water-card {
   background: linear-gradient(135deg, #4a90e2, #6fb1ff);
   color: #fff; border-radius: 16px; padding: 16px; margin-bottom: 10px;
@@ -379,6 +389,7 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 .water-glass {
   width: 24px; height: 30px; border: 2px solid #fff; border-radius: 0 0 6px 6px;
   cursor: pointer; position: relative; overflow: hidden;
+  transition: background 0.2s;
 }
 .water-glass.filled { background: rgba(255,255,255,0.85); }
 .water-btn-row { display: flex; gap: 8px; }
@@ -386,9 +397,9 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
   flex: 1; background: rgba(255,255,255,0.25); border: none; color: #fff;
   padding: 10px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 1em;
   font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* ИСТОРИЯ */
 .history-item {
   background: var(--panel-light); border-radius: 12px; padding: 12px; margin-bottom: 8px;
   cursor: pointer;
@@ -397,7 +408,6 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 .history-item .h-summary { font-size: 0.8em; color: var(--text-dim); }
 .history-item .h-note { font-size: 0.8em; color: var(--text-dim); margin-top: 4px; font-style: italic; }
 
-/* АВАТАР В РЕДАКТОРЕ */
 .avatar-editor { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 14px 0; }
 .avatar-preview {
   width: 140px; height: 140px; border-radius: 50%;
@@ -419,11 +429,36 @@ label { display: block; font-size: 0.8em; color: var(--text-dim); margin-top: 12
 }
 .color-dot.active { border-color: var(--accent); transform: scale(1.15); }
 
-/* Превью шрифта */
 .font-preview {
   font-size: 1.1em; font-weight: 700; margin-top: 6px; padding: 10px;
   background: var(--panel-light); border-radius: 10px; text-align: center;
 }
+
+/* ===== КАЛЕНДАРЬ ===== */
+.cal-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+}
+.cal-head {
+  text-align: center; font-size: 0.7em; color: var(--text-dim); font-weight: 700;
+  padding: 4px 0;
+}
+.cal-day {
+  aspect-ratio: 1; border-radius: 8px; background: var(--panel-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8em; color: var(--text-dim); position: relative;
+}
+.cal-day.done { background: var(--success); color: #0a0a12; font-weight: 700; }
+.cal-day.today { box-shadow: 0 0 0 2px var(--accent) inset; }
+.cal-day.empty { background: transparent; }
+
+/* ===== ЛИЧНЫЕ РЕКОРДЫ ===== */
+.record-row {
+  display: flex; justify-content: space-between; padding: 8px 0;
+  border-bottom: 1px solid var(--border); font-size: 0.9em;
+}
+.record-row:last-child { border-bottom: none; }
+.record-row .rec-name { flex: 1; }
+.record-row .rec-val { color: var(--gold); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -458,7 +493,7 @@ const DB = {
       exercises: [], plans: [], log: {}, weights: [], achievements: [],
       goal: 4, nextId: 100, water: {}, waterGoal: 8,
       history: [],
-      settings: { theme: 'dark', font: 'inter', fontSize: 'normal', gender: 'male' },
+      settings: { theme: 'auto', accent: 'purple', font: 'inter', fontSize: 'normal', gender: 'male' },
       avatar: { hairColor: 0, outfitColor: 0, size: 1.0 },
     };
   }
@@ -466,17 +501,25 @@ const DB = {
 
 const HAIR_COLORS = ['#2a1a0a', '#5a3a1a', '#a06a3a', '#c9a26b', '#ffd93d', '#ff6b6b', '#7c5cff', '#3ddc97'];
 const OUTFIT_COLORS = ['#7c5cff', '#3ddc97', '#ff6b6b', '#4a90e2', '#ffb86b', '#ffd93d', '#e83e8c', '#20c997'];
+const ACCENTS = [
+  { id: 'purple', name: 'Фиолетовый', color: '#7c5cff' },
+  { id: 'blue',   name: 'Синий',      color: '#4a90e2' },
+  { id: 'green',  name: 'Зелёный',    color: '#2bb673' },
+  { id: 'orange', name: 'Оранжевый',  color: '#e89a3c' },
+  { id: 'pink',   name: 'Розовый',    color: '#e83e8c' },
+  { id: 'teal',   name: 'Бирюзовый',  color: '#20c997' },
+];
 
 const FONTS = [
-  { id: 'inter',    name: 'Inter',      preview: 'Спорт и фитнес' },
-  { id: 'roboto',   name: 'Roboto',     preview: 'Спорт и фитнес' },
-  { id: 'opensans', name: 'Open Sans',  preview: 'Спорт и фитнес' },
-  { id: 'system',   name: 'Системный',  preview: 'Спорт и фитнес' },
-  { id: 'lora',     name: 'Lora',       preview: 'Спорт и фитнес' },
-  { id: 'merri',    name: 'Merriweather', preview: 'Спорт и фитнес' },
-  { id: 'pacifico', name: 'Pacifico',   preview: 'Спорт и фитнес' },
-  { id: 'caveat',   name: 'Caveat',     preview: 'Спорт и фитнес' },
-  { id: 'mono',     name: 'JetBrains Mono', preview: 'Спорт и фитнес' },
+  { id: 'inter',    name: 'Inter',        family: 'Inter, sans-serif', preview: 'Спорт и фитнес' },
+  { id: 'roboto',   name: 'Roboto',       family: 'Roboto, sans-serif', preview: 'Спорт и фитнес' },
+  { id: 'opensans', name: 'Open Sans',    family: 'Open Sans, sans-serif', preview: 'Спорт и фитнес' },
+  { id: 'system',   name: 'Системный',    family: '-apple-system, sans-serif', preview: 'Спорт и фитнес' },
+  { id: 'lora',     name: 'Lora',         family: 'Lora, serif', preview: 'Спорт и фитнес' },
+  { id: 'merri',    name: 'Merriweather', family: 'Merriweather, serif', preview: 'Спорт и фитнес' },
+  { id: 'pacifico', name: 'Pacifico',     family: 'Pacifico, cursive', preview: 'Спорт и фитнес' },
+  { id: 'caveat',   name: 'Caveat',       family: 'Caveat, cursive', preview: 'Спорт и фитнес' },
+  { id: 'mono',     name: 'JetBrains Mono', family: 'JetBrains Mono, monospace', preview: 'Спорт и фитнес' },
 ];
 
 const SEED = [
@@ -694,7 +737,7 @@ const App = {
         try {
           const oldData = JSON.parse(old);
           Object.assign(this.data, oldData);
-          this.data.settings = { theme:'dark', font:'inter', fontSize:'normal', gender:'male' };
+          this.data.settings = { theme:'auto', accent:'purple', font:'inter', fontSize:'normal', gender:'male' };
           this.data.avatar = { hairColor:0, outfitColor:0, size:1.0 };
           this.data.water = {};
           this.data.waterGoal = 8;
@@ -702,7 +745,12 @@ const App = {
         } catch(e) {}
       }
     }
-    // миграция старого значения шрифта
+    // миграции
+    if (!this.data.settings.accent) this.data.settings.accent = 'purple';
+    if (!this.data.settings.theme || this.data.settings.theme === 'dark') {
+      // оставляем как было, но если нет — auto
+      this.data.settings.theme = this.data.settings.theme || 'auto';
+    }
     if (this.data.settings && !FONTS.some(f => f.id === this.data.settings.font)) {
       this.data.settings.font = 'inter';
     }
@@ -717,6 +765,15 @@ const App = {
     this.applySettings();
     this.setupPWA();
     this.render();
+
+    // слушаем системную тему
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        if (this.data.settings.theme === 'auto') {
+          this.applySettings();
+        }
+      });
+    }
   },
 
   applySettings() {
@@ -725,11 +782,21 @@ const App = {
       'light',
       'font-small','font-normal','font-large','font-xlarge',
       'font-inter','font-roboto','font-opensans','font-system',
-      'font-lora','font-merri','font-pacifico','font-caveat','font-mono'
+      'font-lora','font-merri','font-pacifico','font-caveat','font-mono',
+      'accent-purple','accent-blue','accent-green','accent-orange','accent-pink','accent-teal'
     );
-    if (s.theme === 'light') document.body.classList.add('light');
+
+    // тема
+    let isLight = false;
+    if (s.theme === 'light') isLight = true;
+    else if (s.theme === 'auto') {
+      isLight = window.matchMedia && !window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    if (isLight) document.body.classList.add('light');
+
     document.body.classList.add('font-' + (s.fontSize || 'normal'));
     document.body.classList.add('font-' + (s.font || 'inter'));
+    document.body.classList.add('accent-' + (s.accent || 'purple'));
   },
 
   setupPWA() {
@@ -781,7 +848,7 @@ const App = {
         ${this.navBtn('workout','📅','Трен.')}
         ${this.navBtn('plans','📋','Планы')}
         <div class="nav-plus-wrap">
-          <button class="nav-plus" onclick="App.toggleQuickMenu()">+</button>
+          <div class="nav-plus" role="button" onclick="App.toggleQuickMenu()">+</div>
         </div>
         ${this.navBtn('stats','📊','Статы')}
         ${this.navBtn('settings','⚙️','Настр.')}
@@ -808,7 +875,7 @@ const App = {
       </div>
     `;
     document.querySelectorAll('.nav > button[data-tab]').forEach(b => {
-      b.onclick = () => { this.state.tab = b.dataset.tab; this.render(); };
+      b.onclick = () => { this.state.tab = b.dataset.tab; this.render(); vibrate(10); };
     });
     const c = document.getElementById('content');
     if (this.state.tab === 'workout') c.innerHTML = this.renderWorkout();
@@ -1022,19 +1089,56 @@ const App = {
     this.render();
   },
 
+  copyPlanToDay(planId) {
+    const plan = this.data.plans.find(p => p.id === planId);
+    if (!plan) return;
+    this.state.modal = { type: 'copyPlan', planId };
+    this.render();
+  },
+  saveCopyPlan(planId, targetDay) {
+    const plan = this.data.plans.find(p => p.id === planId);
+    if (!plan) return;
+    const copy = {
+      id: this.data.nextId++,
+      day: targetDay,
+      name: plan.name + ' (копия)',
+      exercises: plan.exercises.map(pe => ({ ...pe })),
+    };
+    this.data.plans.push(copy);
+    this.save();
+    this.closeModal();
+    this.render();
+    toast('План скопирован на ' + DAYS_FULL[targetDay]);
+  },
+
   renderSettings() {
-    const s = this.data.settings || { theme:'dark', font:'inter', fontSize:'normal', gender:'male' };
+    const s = this.data.settings || { theme:'auto', accent:'purple', font:'inter', fontSize:'normal', gender:'male' };
     return `
       <div class="card">
         <h2>🎨 Оформление</h2>
         <div class="setting-row">
           <div>
             <div class="setting-label">Тема</div>
-            <div class="setting-desc">Тёмная или светлая</div>
+            <div class="setting-desc">Авто / тёмная / светлая</div>
           </div>
           <div class="setting-options">
+            <button class="opt-btn ${s.theme==='auto'?'active':''}" onclick="App.setSetting('theme','auto')">🔄 Авто</button>
             <button class="opt-btn ${s.theme==='dark'?'active':''}" onclick="App.setSetting('theme','dark')">🌙 Тёмная</button>
             <button class="opt-btn ${s.theme==='light'?'active':''}" onclick="App.setSetting('theme','light')">☀️ Светлая</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Акцентный цвет</div>
+            <div class="setting-desc">Главный цвет кнопок</div>
+          </div>
+          <div class="setting-options">
+            ${ACCENTS.map(a => `
+              <div class="color-dot ${s.accent===a.id?'active':''}"
+                style="background:${a.color}"
+                title="${a.name}"
+                onclick="App.setSetting('accent','${a.id}')"></div>
+            `).join('')}
           </div>
         </div>
         <div class="setting-row">
@@ -1056,14 +1160,14 @@ const App = {
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
           ${FONTS.map(f => `
             <button class="opt-btn ${s.font===f.id?'active':''}"
-              style="font-family:${f.id==='system'?'-apple-system, sans-serif':f.id==='inter'?'Inter,sans-serif':f.id==='roboto'?'Roboto,sans-serif':f.id==='opensans'?'Open Sans,sans-serif':f.id==='lora'?'Lora,serif':f.id==='merri'?'Merriweather,serif':f.id==='pacifico'?'Pacifico,cursive':f.id==='caveat'?'Caveat,cursive':'JetBrains Mono,monospace'}; padding:10px; text-align:center"
+              style="font-family:${f.family}; padding:10px; text-align:center"
               onclick="App.setSetting('font','${f.id}')">
               <div style="font-size:1.1em">${f.name}</div>
               <div style="font-size:0.75em;opacity:0.8">${f.preview}</div>
             </button>
           `).join('')}
         </div>
-        <div class="font-preview" style="font-family:${s.font==='system'?'-apple-system, sans-serif':s.font==='inter'?'Inter,sans-serif':s.font==='roboto'?'Roboto,sans-serif':s.font==='opensans'?'Open Sans,sans-serif':s.font==='lora'?'Lora,serif':s.font==='merri'?'Merriweather,serif':s.font==='pacifico'?'Pacifico,cursive':s.font==='caveat'?'Caveat,cursive':'JetBrains Mono,monospace'}">
+        <div class="font-preview" style="font-family:${(FONTS.find(f => f.id === s.font) || FONTS[0]).family}">
           Пример текста: «Тренируйся и расти!»
         </div>
       </div>
@@ -1127,15 +1231,10 @@ const App = {
   editWaterGoal() { this.state.modal = { type: 'editWaterGoal', value: this.data.waterGoal || 8 }; this.render(); },
   openAvatarEditor() { this.state.modal = { type: 'avatarEditor' }; this.render(); },
 
-  // ===== ЛИВОВОЕ ОБНОВЛЕНИЕ АВАТАРА (без дёргания окна) =====
   updateAvatarLive(key, val) {
-    if (key === 'gender') {
-      this.data.settings.gender = val;
-    } else {
-      this.data.avatar[key] = val;
-    }
+    if (key === 'gender') this.data.settings.gender = val;
+    else this.data.avatar[key] = val;
     this.save();
-    // Обновляем превью и активные кнопки без пересоздания окна
     this.refreshAvatarModal();
     this.refreshHeaderAvatar();
   },
@@ -1144,7 +1243,8 @@ const App = {
     const avatarWrap = document.querySelector('.avatar-wrap');
     if (!avatarWrap) return;
     const s = this.data.settings;
-    avatarWrap.querySelector('.avatar-svg').innerHTML = renderAvatarSVG({
+    const av = avatarWrap.querySelector('.avatar-svg');
+    if (av) av.innerHTML = renderAvatarSVG({
       gender: s.gender,
       streak: this.getStreak(),
       hairColor: this.data.avatar.hairColor,
@@ -1166,7 +1266,6 @@ const App = {
         hairColor: av.hairColor, outfitColor: av.outfitColor, size: av.size,
       });
     }
-    // Обновляем подсветку активных
     modal.querySelectorAll('.opt-btn[data-av-key="gender"]').forEach(b => {
       b.classList.toggle('active', b.dataset.avVal === s.gender);
     });
@@ -1179,6 +1278,22 @@ const App = {
     modal.querySelectorAll('.opt-btn[data-av-key="size"]').forEach(b => {
       b.classList.toggle('active', +b.dataset.avVal === av.size);
     });
+  },
+
+  // ===== ЛИЧНЫЕ РЕКОРДЫ =====
+  getRecords() {
+    const rec = {};
+    Object.entries(this.data.log).forEach(([d, log]) => {
+      (log.exercises || []).forEach(exId => {
+        if (!rec[exId] || d > rec[exId]) rec[exId] = d;
+      });
+    });
+    const list = Object.entries(rec).map(([exId, lastDate]) => {
+      const ex = this.data.exercises.find(e => e.id === +exId);
+      const count = Object.values(this.data.log).filter(l => (l.exercises || []).includes(+exId)).length;
+      return { ex, count, lastDate };
+    }).filter(r => r.ex).sort((a,b) => b.count - a.count);
+    return list;
   },
 
   renderStats() {
@@ -1230,16 +1345,18 @@ const App = {
         return `${x},${y}`;
       }).join(' ');
       weightChart = `<svg class="weight-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
-        <polyline fill="none" stroke="#7c5cff" stroke-width="2" points="${points}"/>
+        <polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${points}"/>
         ${w.map((p,i) => {
           const x = pad + (W - 2*pad) * (w.length === 1 ? 0.5 : i / (w.length - 1));
           const y = pad + (H - 2*pad) * (max - p.weight) / span;
-          return `<circle cx="${x}" cy="${y}" r="4" fill="#3ddc97"/>`;
+          return `<circle cx="${x}" cy="${y}" r="4" fill="var(--success)"/>`;
         }).join('')}
       </svg>`;
     } else {
       weightChart = '<div class="empty" style="padding:20px">Записей нет. Добавьте первый вес!</div>';
     }
+
+    const records = this.getRecords();
 
     return `
       <div class="kpi-grid">
@@ -1252,6 +1369,16 @@ const App = {
       <div class="card">
         <h2>📈 Активность за 30 дней</h2>
         <div class="heatmap">${heat}</div>
+      </div>
+
+      <div class="card">
+        <h2>🏆 Личные рекорды</h2>
+        ${records.length === 0 ? '<div class="empty" style="padding:20px">Пока нет рекордов — начните!</div>' :
+          records.map(r => `
+            <div class="record-row">
+              <div class="rec-name">${r.ex.name} <span style="color:var(--text-dim);font-size:0.8em">(${r.ex.group})</span></div>
+              <div class="rec-val">${r.count} раз</div>
+            </div>`).join('')}
       </div>
 
       <div class="card">
@@ -1361,13 +1488,26 @@ const App = {
     this.render();
   },
 
+  showInstr(exId) {
+    const ex = this.data.exercises.find(e => e.id === exId);
+    if (!ex) return;
+    window._prevModal = this.state.modal && this.state.modal.type !== 'instruction'
+      ? { ...this.state.modal } : null;
+    this.state.modal = { type: 'instruction', exId };
+    this.render();
+  },
+
+  // ===== КАЛЕНДАРЬ НА МЕСЯЦ =====
+  openMonthCalendar() {
+    this.state.modal = { type: 'monthCalendar', month: new Date().getMonth(), year: new Date().getFullYear() };
+    this.render();
+  },
+
   renderModal() {
     const m = this.state.modal;
     if (!m) return;
 
-    // Удаляем старую модалку, если уже есть, чтобы не было дублей
     document.querySelectorAll('.modal-backdrop').forEach(e => e.remove());
-
     let body = '';
 
     if (m.type === 'newPlan') {
@@ -1411,6 +1551,7 @@ const App = {
                     <td class="col-reps">${pe.reps}</td>
                     <td class="col-rest">${pe.rest}с</td>
                     <td class="col-actions">
+                      <button class="mini-btn" onclick="App.showInstr(${ex.id})">📖</button>
                       <button class="mini-btn" onclick="App.editPE(${pe.exId})">✏️</button>
                       <button class="mini-btn del" onclick="App.delPE(${pe.exId})">✕</button>
                     </td>
@@ -1423,8 +1564,11 @@ const App = {
         `<option value="${e.id}">${e.name} (${e.group})</option>`).join('');
       body = `
         <h3>📋 ${plan.name}</h3>
-        <button class="btn small ghost" onclick="App.renamePlan(${plan.id})">✏️ Переименовать</button>
-        <button class="btn small danger" onclick="App.deletePlan(${plan.id})" style="margin-left:6px">🗑 Удалить</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn small ghost" onclick="App.renamePlan(${plan.id})">✏️ Переименовать</button>
+          <button class="btn small ghost" onclick="App.copyPlanToDay(${plan.id})">📋 Копировать</button>
+          <button class="btn small danger" onclick="App.deletePlan(${plan.id})">🗑 Удалить</button>
+        </div>
         <div style="margin-top:14px">${exRows}</div>
         <label>Добавить упражнение</label>
         <select id="addExSelect">${exOptions}</select>
@@ -1437,6 +1581,15 @@ const App = {
             <input type="number" id="addRest" value="60" min="0" max="600"></div>
         </div>
         <button class="btn" onclick="App.addExToPlan(${plan.id})">➕ Добавить в план</button>`;
+    }
+    else if (m.type === 'copyPlan') {
+      body = `
+        <h3>📋 Копировать план на день</h3>
+        <div class="setting-options" style="justify-content:flex-start;flex-wrap:wrap;margin-bottom:10px">
+          ${DAYS_FULL.map((d, i) => `
+            <button class="opt-btn" onclick="App.saveCopyPlan(${m.planId}, ${i})">${d}</button>
+          `).join('')}
+        </div>`;
     }
     else if (m.type === 'instruction') {
       const ex = this.data.exercises.find(e => e.id === m.exId);
@@ -1576,10 +1729,40 @@ const App = {
           </div>`}
         <div class="instr-box">${ex.instruction}</div>`;
     }
+    else if (m.type === 'monthCalendar') {
+      const { month, year } = m;
+      const firstDay = new Date(year, month, 1);
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const startWeekday = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1; // 0=Пн
+      const monthNames = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+
+      let cells = '';
+      for (let i = 0; i < startWeekday; i++) cells += '<div class="cal-day empty"></div>';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const done = this.data.log[dStr]?.completed;
+        const isToday = dStr === todayStr();
+        cells += `<div class="cal-day ${done?'done':''} ${isToday?'today':''}">${d}</div>`;
+      }
+
+      body = `
+        <h3>📅 ${monthNames[month]} ${year}</h3>
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+          <button class="btn small ghost" onclick="App.prevMonth()">←</button>
+          <button class="btn small ghost" onclick="App.nextMonth()">→</button>
+        </div>
+        <div class="cal-grid">
+          ${DAYS_SHORT.map(d => `<div class="cal-head">${d}</div>`).join('')}
+          ${cells}
+        </div>
+        <div style="margin-top:12px;font-size:0.8em;color:var(--text-dim);text-align:center">
+          🟢 Зелёный = день завершён • Обводка = сегодня
+        </div>`;
+    }
 
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop';
-    backdrop.innerHTML = `<div class="modal no-anim" onclick="event.stopPropagation()">
+    backdrop.innerHTML = `<div class="modal" onclick="event.stopPropagation()">
       <button class="close" onclick="App.closeModal()">✕</button>${body}</div>`;
     backdrop.onclick = () => this.closeModal();
     document.body.appendChild(backdrop);
@@ -1589,9 +1772,27 @@ const App = {
     }, 100);
   },
 
+  prevMonth() {
+    let { month, year } = this.state.modal;
+    month--;
+    if (month < 0) { month = 11; year--; }
+    this.state.modal = { type: 'monthCalendar', month, year };
+    this.renderModal();
+  },
+  nextMonth() {
+    let { month, year } = this.state.modal;
+    month++;
+    if (month > 11) { month = 0; year++; }
+    this.state.modal = { type: 'monthCalendar', month, year };
+    this.renderModal();
+  },
+
   closeModal() {
-    this.state.modal = null;
+    const prev = window._prevModal;
+    window._prevModal = null;
+    this.state.modal = prev || null;
     document.querySelectorAll('.modal-backdrop').forEach(e => e.remove());
+    if (this.state.modal) this.renderModal();
   },
 
   saveNewPlan() {
